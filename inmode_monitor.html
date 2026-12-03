@@ -1,0 +1,2731 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="InMode (NASDAQ: INMD) 竞争情报监控：业务/财务/法务三线 + 装机量趋势 + 私有化博弈，确证/推断分离、来源可追溯。">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="InMode (INMD) 竞争情报监控">
+<meta property="og:description" content="业务/财务/法务三线 + 装机量趋势 + 私有化博弈，确证/推断分离、来源可追溯。">
+<meta property="og:locale" content="zh_CN">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+<title>InMode (INMD) 竞争情报监控</title>
+<style>
+  :root{
+    --bg:#f0f3f8; --card:#ffffff; --line:#e4e8f0;
+    --ink:#0f172a; --ink2:#334155; --ink3:#64748b;
+    --brand:#1d4ed8; --brand-bg:#eff6ff;
+    --biz:#0284c7; --biz-bg:#f0f9ff;
+    --fin:#0d9488; --fin-bg:#f0fdfa;
+    --law:#b91c1c; --law-bg:#fef2f2;
+    --warn:#d97706; --warn-bg:#fffbeb;
+    --up:#dc2626; --down:#059669;
+    --shadow-sm:0 1px 2px rgba(15,23,42,.04);
+    --shadow:0 1px 3px rgba(15,23,42,.06),0 4px 18px rgba(15,23,42,.05);
+    --shadow-md:0 4px 8px rgba(15,23,42,.06),0 12px 32px rgba(15,23,42,.08);
+    --shadow-lg:0 8px 16px rgba(15,23,42,.06),0 24px 48px rgba(15,23,42,.10);
+    --r-sm:8px; --r:12px; --r-lg:16px; --r-xl:20px;
+    --t:0.2s cubic-bezier(0.4,0,0.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  body{
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);
+    background-image:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(29,78,216,.045),transparent);
+    color:var(--ink);line-height:1.65;font-size:15px;
+  }
+  a{color:var(--brand);text-decoration:none;transition:color var(--t)}
+  a:hover{opacity:.85}
+  :focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:var(--r-sm)}
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:10px 18px;border-radius:0 0 var(--r-sm) 0;z-index:300;font-weight:700;font-size:14px;text-decoration:none}
+  .skip-link:focus{left:0}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px;overflow-x:hidden}
+
+  /* navbar */
+  body{padding-top:56px}
+  .navbar{position:fixed;top:0;left:0;right:0;z-index:100;background:linear-gradient(135deg,rgba(15,23,42,.975),rgba(30,58,138,.98));backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.10);box-shadow:0 2px 20px rgba(15,23,42,.25)}
+  .nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .nav-brand{display:flex;align-items:center;gap:9px;color:#fff;font-size:14px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
+  .nav-brand .logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;flex:none;box-shadow:0 2px 8px rgba(59,130,246,.35)}
+  .nav-brand small{font-weight:500;color:#93b4e8;font-size:11px;margin-left:2px;letter-spacing:.4px}
+  .nav-links{display:flex;align-items:center;gap:3px;list-style:none;margin:0;padding:0}
+  .nav-links a{display:block;color:rgba(255,255,255,.78);font-size:12.5px;font-weight:500;padding:6px 13px;border-radius:var(--r-sm);text-decoration:none;transition:all var(--t);white-space:nowrap;position:relative}
+  .nav-links a:hover{background:rgba(255,255,255,.10);color:#fff}
+  .nav-links a.active{background:rgba(255,255,255,.18);color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .nav-portal{margin-left:6px;padding-left:14px;border-left:1px solid rgba(255,255,255,.18)}
+  .nav-portal a{color:rgba(255,255,255,.62)}
+  .nav-portal a:hover{color:#fff}
+  .nav-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,.30);color:#fff;font-size:18px;line-height:1;width:36px;height:36px;border-radius:var(--r-sm);cursor:pointer;flex:none;transition:background var(--t)}
+  .nav-toggle:hover{background:rgba(255,255,255,.10)}
+  section,.metrics{scroll-margin-top:70px}
+  @media(max-width:820px){
+    .nav-toggle{display:block}
+    .nav-links{position:absolute;top:56px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:linear-gradient(180deg,rgba(15,23,42,.99),rgba(30,58,138,.99));padding:10px 16px 14px;display:none;border-top:1px solid rgba(255,255,255,.08);box-shadow:0 12px 28px rgba(15,23,42,.30)}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:10px 12px}
+  }
+
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 20px}
+  .metric{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;box-shadow:var(--shadow);transition:transform var(--t),box-shadow var(--t)}
+  .metric::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--brand),var(--biz));opacity:0;transition:opacity var(--t)}
+  .metric:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .metric:hover::before{opacity:1}
+  .metric .k{font-size:11.5px;color:var(--ink3);font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+  .metric .v{font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
+  .metric .n{font-size:11px;color:var(--ink3);margin-top:6px}
+  .metric .n a{color:var(--brand);font-weight:600}
+  .metric .n a:hover{text-decoration:underline;opacity:1}
+  .metric.accent .v{color:var(--brand)}
+  .metric.warn .v{color:var(--warn)}
+  .metric.law .v{color:var(--law)}
+  .metric.fin .v{color:var(--fin)}
+  .metric.biz .v{color:var(--biz)}
+  .metrics.six{grid-template-columns:repeat(6,1fr);gap:10px}
+  @media(max-width:1240px){.metrics.six{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:640px){.metrics.six{grid-template-columns:repeat(2,1fr)}}
+  .mini-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;margin-left:6px;vertical-align:1px;letter-spacing:.2px}
+  .mini-badge.confirm{background:var(--fin-bg);color:var(--fin)}
+  .mini-badge.infer{background:var(--warn-bg);color:var(--warn)}
+
+  .brand-banner{background:linear-gradient(160deg,#0a1e3d 0%,#132d5e 35%,#0c447c 70%,#155e9e 100%);color:#fff;border-radius:0 0 var(--r-xl) var(--r-xl);padding:30px 0 24px;margin:0;position:relative;overflow:hidden}
+  .brand-banner::after{content:'';position:absolute;top:0;right:0;width:400px;height:400px;background:radial-gradient(circle,rgba(59,130,246,.12),transparent 70%);pointer-events:none}
+  .bb-inner{display:flex;align-items:center;gap:14px;margin-bottom:14px;position:relative;z-index:1}
+  .bb-logo{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex:none;color:#fff;box-shadow:0 4px 16px rgba(59,130,246,.4)}
+  .bb-text{flex:1;min-width:0}
+  .bb-name{font-size:23px;font-weight:800;letter-spacing:-.3px;line-height:1.2}
+  .bb-sub{font-size:12.5px;color:#90bce8;margin-top:3px;font-weight:500}
+  .bb-tagline{margin-left:auto;font-size:13px;color:#90bce8;font-weight:600;white-space:nowrap}
+  .bb-caps{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:7px 18px;font-size:12px;text-align:center;line-height:1.5;font-weight:500;position:relative;z-index:1}
+  @media(max-width:640px){.bb-tagline{display:none}.bb-inner{flex-wrap:wrap}}
+
+  .kv{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 28px;margin-top:12px}
+  .kv-row{display:flex;align-items:baseline;gap:12px;font-size:13px;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .kv-row:last-child,.kv-row:nth-last-child(2){border-bottom:none}
+  .kv-k{font-weight:700;color:var(--ink3);min-width:96px;flex:none;letter-spacing:.2px}
+  .kv-v{color:var(--ink2)}
+  @media(max-width:640px){.kv{grid-template-columns:1fr}}
+
+  section.block{margin:40px 0}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+  .sec-head h2{font-size:21px;font-weight:800;letter-spacing:-.3px;color:var(--ink);position:relative}
+  .sec-head h2::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--brand);margin-left:8px;vertical-align:middle;opacity:.6}
+  .sec-head .desc{font-size:13px;color:var(--ink3);font-weight:500}
+
+  .snap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:860px){.snap-grid{grid-template-columns:1fr}}
+  .snap-card{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;box-shadow:var(--shadow);transition:transform var(--t),box-shadow var(--t),border-color var(--t)}
+  .snap-card:hover{border-color:var(--brand);transform:translateY(-3px);box-shadow:var(--shadow-md)}
+  .snap-card.law{border-color:#fecaca;background:var(--law-bg)}
+  .snap-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .snap-head .dot{width:34px;height:34px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .snap-head h3{font-size:16px;font-weight:800}
+  .snap-tag{font-size:11px;font-weight:700;color:var(--law);background:#fff;border:1px solid #fecaca;border-radius:6px;padding:2px 8px;margin-left:auto}
+  .snap-card ul{list-style:none}
+  .snap-card li{position:relative;padding-left:16px;font-size:13.5px;color:var(--ink2);margin:6px 0}
+  .snap-card li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--brand);opacity:.7}
+  .snap-card.law li::before{background:var(--law)}
+  .snap-more{display:block;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--brand)}
+  .snap-card.law .snap-more{color:var(--law)}
+
+  .tl-more{display:none}
+  body.tl-open .tl-more{display:block}
+  .tl-toggle{margin-top:16px;font-size:13px;font-weight:700;color:var(--brand);background:none;border:none;cursor:pointer;padding:6px 0;transition:opacity var(--t)}
+  .tl-toggle:hover{opacity:.75}
+
+  .line{margin:0}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0}
+  .tab{cursor:pointer;background:var(--bg);border:2px solid transparent;border-bottom:2px solid var(--line);border-radius:var(--r) var(--r) 0 0;padding:14px 18px;transition:all var(--t);display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+  .tab:hover{background:#eef1f7}
+  .tab.active{background:var(--card);border:2px solid var(--line);border-bottom-color:var(--card);box-shadow:0 -2px 8px rgba(15,23,42,.03)}
+  .tab.biz.active{border-color:var(--biz);border-bottom-color:var(--card)}
+  .tab.fin.active{border-color:var(--fin);border-bottom-color:var(--card)}
+  .tab.law.active{border-color:var(--law);border-bottom-color:var(--card)}
+  .tab .dot{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .tab .t-title{font-size:15px;font-weight:800}
+  .tab .t-sub{font-size:12px;color:var(--ink3);margin-top:1px}
+  .tab .tag-main{position:absolute;top:-8px;right:12px;background:var(--law);color:#fff;font-size:10px;font-weight:800;padding:2px 9px;border-radius:999px;line-height:1.5;box-shadow:0 2px 6px rgba(220,38,38,.35)}
+  .panel{display:none;background:var(--card);border:2px solid var(--line);border-top:none;border-radius:0 0 var(--r) var(--r);padding:22px}
+  .panel.active{display:block}
+  @media(max-width:640px){.tabs{grid-template-columns:1fr}}
+
+  .line-flag{margin-left:auto;font-size:12px;font-weight:800;padding:4px 12px;border-radius:var(--r-sm);white-space:nowrap}
+  .line-flag.alert{background:var(--law-bg);color:var(--law)}
+
+  .panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .panel-grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .panel>.panel-grid:not(.cols-3){gap:32px}
+  .panel>.panel-grid:not(.cols-3)>div+div{border-left:1px solid var(--line);padding-left:32px}
+  @media(max-width:960px){.panel-grid{grid-template-columns:1fr}.panel>.panel-grid:not(.cols-3)>div+div{border-left:none;padding-left:0}}
+  @media(max-width:1100px){.panel-grid.cols-3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:780px){.panel-grid.cols-3{grid-template-columns:1fr}}
+  .col-title{font-size:14px;font-weight:800;color:var(--ink2);letter-spacing:.6px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+  .col-title::before{content:"";width:4px;height:16px;border-radius:2px;background:currentColor;display:inline-block}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 24px;box-shadow:var(--shadow);margin-bottom:18px;transition:transform var(--t),box-shadow var(--t)}
+  .card:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+  .card h4{font-size:15px;font-weight:800;margin-bottom:8px;color:var(--ink)}
+  .card p{color:var(--ink2);font-size:14px}
+  .card ul{list-style:none;margin-top:8px}
+  .card li{position:relative;padding-left:18px;color:var(--ink2);font-size:14px;margin:7px 0}
+  .card li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--brand);opacity:.7}
+  .card .src{font-size:11px;color:var(--ink3);margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);line-height:1.7;word-break:break-all}
+  .card .src a{color:var(--brand)}
+
+  .prod-group{margin-top:16px}
+  .prod-g-title{font-size:12.5px;font-weight:800;color:var(--ink3);letter-spacing:.4px;margin-bottom:10px}
+  .prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .prod{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:11px 14px;transition:border-color var(--t)}
+  .prod:hover{border-color:var(--brand)}
+  .prod .p-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .p-logo{height:20px;width:auto;max-width:52px;object-fit:contain;vertical-align:middle;flex:none}
+  .prod .p-name{font-weight:800;font-size:13.5px;color:var(--ink)}
+  .prod .p-tag{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:5px}
+  .prod .p-star{font-size:10px;font-weight:800;color:#fff;background:var(--law);padding:1px 5px;border-radius:5px}
+  .prod .p-desc{font-size:12px;color:var(--ink2);margin-top:3px}
+  .tag-mi{background:var(--biz-bg);color:var(--biz)}
+  .tag-ni{background:var(--fin-bg);color:var(--fin)}
+  .tag-hf{background:var(--warn-bg);color:var(--warn)}
+  .tag-wh{background:#f3e8fd;color:#7c3aed}
+  .tag-multi{background:#eff6ff;color:var(--brand)}
+  @media(max-width:560px){.prod-grid{grid-template-columns:1fr}}
+
+  .chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin-top:12px}
+  @media(max-width:820px){.chart-grid{grid-template-columns:1fr}}
+  .chart-box{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 10px;background:var(--bg)}
+  .chart-title{font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:10px}
+  .chart-note{font-size:11px;color:var(--ink3);margin-top:8px;line-height:1.5}
+  .echart{min-height:240px}
+
+  .prio{display:inline-block;font-size:11px;font-weight:800;padding:2px 9px;border-radius:6px;margin-right:6px;vertical-align:1px;letter-spacing:.2px}
+  .prio.p1{background:var(--law-bg);color:var(--law)}
+  .prio.p2{background:var(--warn-bg);color:var(--warn)}
+  .prio.p3{background:var(--brand-bg);color:var(--brand)}
+
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .pill{font-size:12px;font-weight:600;color:var(--ink2);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm);padding:5px 12px;transition:border-color var(--t)}
+  .pill:hover{border-color:var(--brand)}
+
+  .table-title{font-size:12.5px;font-weight:800;color:var(--ink3);margin:16px 0 6px;letter-spacing:.3px}
+  table.fintab{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+  table.fintab th,table.fintab td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line)}
+  table.fintab th:first-child,table.fintab td:first-child{text-align:left}
+  table.fintab thead th{color:var(--ink3);font-weight:700;font-size:12px;background:#f8fafc;border-bottom:2px solid var(--line)}
+  table.fintab tbody tr:hover td{background:#fafbfd}
+  table.fintab td:first-child{font-weight:600;color:var(--ink)}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .up{color:var(--up);font-weight:700}
+  .down{color:var(--down);font-weight:700}
+  .flat{color:var(--ink3)}
+
+  .timeline{position:relative;padding-left:28px;margin-top:8px}
+  .timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--brand),var(--biz),var(--line));border-radius:1px}
+  .tl-item{position:relative;margin-bottom:16px;transition:transform var(--t)}
+  .tl-item:hover{transform:translateX(3px)}
+  .tl-item::before{content:"";position:absolute;left:-24px;top:5px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--brand);box-shadow:0 0 0 3px rgba(29,78,216,.12);transition:box-shadow var(--t)}
+  .tl-item.hot::before{border-color:var(--law);box-shadow:0 0 0 3px rgba(220,38,38,.12)}
+  .tl-item:hover::before{box-shadow:0 0 0 6px rgba(29,78,216,.15)}
+  .tl-item.hot:hover::before{box-shadow:0 0 0 6px rgba(220,38,38,.15)}
+  .tl-item .d{font-size:12px;font-weight:700;color:var(--brand)}
+  .tl-item.hot .d{color:var(--law)}
+  .tl-item .t{font-size:14px;color:var(--ink);font-weight:600;margin-top:2px}
+  .tl-item .x{font-size:13px;color:var(--ink2);margin-top:3px}
+
+  .ib-badge{display:inline-block;font-size:11px;font-weight:800;padding:2px 9px;border-radius:6px;margin-left:8px;vertical-align:1px;letter-spacing:.2px}
+  .ib-badge.confirm{background:var(--fin-bg);color:var(--fin)}
+  .ib-badge.infer{background:var(--warn-bg);color:var(--warn)}
+  .conf-tag{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:5px;margin-left:6px}
+  .conf-tag.high{background:var(--fin-bg);color:var(--fin)}
+  .conf-tag.mid{background:var(--warn-bg);color:var(--warn)}
+  .infer-row{background:#fffdf4;border:1px dashed #f0d9b0;border-radius:var(--r);padding:12px 14px;margin-top:10px;font-size:13px;color:var(--ink2)}
+  .infer-row b{color:var(--ink)}
+
+  /* 人员监控摘要 */
+  .hr-summary{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 20px;box-shadow:var(--shadow);border-left:4px solid #378add;margin-bottom:18px;transition:transform var(--t),box-shadow var(--t)}
+  .hr-summary:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);opacity:1}
+  .hs-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .hs-icon{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#378add,#2563eb);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 2px 8px rgba(55,138,221,.35)}
+  .hs-title{font-size:15px;font-weight:800;color:var(--ink)}
+  .hs-badge{font-size:11px;font-weight:700;color:var(--brand);background:var(--brand-bg);padding:3px 12px;border-radius:999px;margin-left:auto;white-space:nowrap}
+  .hs-body{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .hs-total{display:flex;align-items:baseline;gap:8px}
+  .hs-num{font-size:28px;font-weight:800;color:#378add;line-height:1}
+  .hs-lbl{font-size:12px;color:var(--ink3)}
+  .hs-series{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
+  .hs-series b{color:var(--ink);font-weight:700}
+  .hs-status{font-size:12.5px;color:var(--ink2);margin-left:auto}
+  .hs-status b{color:var(--ink)}
+  .hs-note{font-size:11px;color:var(--ink3);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+
+  footer{border-top:2px solid var(--line);margin-top:40px;padding:24px 0 48px;color:var(--ink3);font-size:12.5px;line-height:1.8}
+  footer .src{color:var(--ink2)}
+
+  @media(max-width:760px){
+    .metrics{grid-template-columns:repeat(2,1fr);gap:8px}
+  }
+
+  .snap-grid.four{grid-template-columns:repeat(4,1fr)}
+  .prod-img{width:100%;height:136px;object-fit:contain;border-radius:var(--r-sm);background:var(--bg);border:1px solid var(--line);margin:12px 0 8px;cursor:zoom-in;transition:transform var(--t),box-shadow var(--t)}
+  .prod-img:hover{transform:scale(1.04);box-shadow:0 8px 24px rgba(15,23,42,.18)}
+  .lightbox{display:none;position:fixed;inset:0;background:rgba(15,23,42,.92);backdrop-filter:blur(4px);z-index:999;align-items:center;justify-content:center;cursor:zoom-out;padding:32px}
+  .lightbox.show{display:flex}
+  .lightbox img{max-width:92vw;max-height:92vh;object-fit:contain;border-radius:var(--r);box-shadow:0 24px 80px rgba(0,0,0,.55);background:#fff}
+  .lightbox .lb-close{position:absolute;top:20px;right:28px;color:#fff;font-size:36px;line-height:1;cursor:pointer;font-weight:300;opacity:.7;transition:opacity var(--t)}
+  .lightbox .lb-close:hover{opacity:1}
+  .snap-grid.four .snap-card{cursor:pointer}
+  .snap-grid.four .snap-card:hover{transform:translateY(-3px);border-color:var(--brand)}
+  .prod{cursor:pointer}
+  .prod:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+  @media(max-width:1050px){.snap-grid.four{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:860px){.snap-grid.four{grid-template-columns:1fr}}
+  .tl-new{display:inline-block;font-size:10px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--law),#ef4444);border-radius:4px;padding:2px 7px;margin-left:6px;vertical-align:1px;letter-spacing:.3px;box-shadow:0 2px 6px rgba(220,38,38,.35);animation:tlPulse 2s ease-in-out infinite}
+  @keyframes tlPulse{0%,100%{opacity:1}50%{opacity:.8}}
+
+  /* ===== 人员监控面板（#personnel · pf- 前缀） ===== */
+  #personnel{
+    --pf-bg:#f5f6f9; --pf-card:#ffffff; --pf-ink:#0f172a; --pf-ink2:#334155; --pf-ink3:#64748b;
+    --pf-line:#e4e8f0; --pf-line2:#d5dae3;
+    --pf-join:#059669; --pf-join-bg:#ecfdf5;
+    --pf-leave:#dc2626; --pf-leave-bg:#fef2f2;
+    --pf-promote:#2563eb; --pf-promote-bg:#eff6ff;
+    --pf-transfer:#888780; --pf-transfer-bg:#f1efe8;
+    --pf-warn:#db2777; --pf-warn-bg:#fdf2f8;
+    --pf-brand:#0c447c; --pf-blue:#2563eb;
+  }
+  #personnel .pf-card{background:var(--pf-card);border:1px solid var(--pf-line);border-radius:var(--r-lg);padding:18px 22px;margin-bottom:18px;box-shadow:var(--shadow);transition:transform var(--t),box-shadow var(--t)}
+  #personnel .pf-card:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+  #personnel .pf-sec-title{font-size:14px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--pf-ink)}
+  #personnel .pf-sec-title .pf-hint{font-size:11px;color:var(--pf-ink3);font-weight:400}
+  #personnel .pf-mod-tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--pf-blue),#1d4ed8);padding:2px 10px;border-radius:5px;margin-right:6px;box-shadow:0 2px 6px rgba(37,99,235,.25)}
+  #personnel .pf-snap-total{display:flex;align-items:baseline;gap:10px;margin-bottom:16px}
+  #personnel .pf-snap-total .pf-num{font-size:44px;font-weight:800;color:var(--pf-brand);line-height:1;letter-spacing:-1px}
+  #personnel .pf-snap-total .pf-lbl{font-size:13px;color:var(--pf-ink3)}
+  #personnel .pf-dept-bars{display:flex;flex-direction:column;gap:10px}
+  #personnel .pf-db-row{display:flex;align-items:center;gap:10px;font-size:14px;transition:transform var(--t)}
+  #personnel .pf-db-row:hover{transform:translateX(3px)}
+  #personnel .pf-db-name{width:150px;flex:none;color:var(--pf-ink2);font-weight:500}
+  #personnel .pf-db-bar{flex:1;height:16px;background:var(--pf-bg);border-radius:4px;overflow:hidden}
+  #personnel .pf-db-bar i{display:block;height:100%;border-radius:4px;transition:width .6s cubic-bezier(0.4,0,0.2,1)}
+  #personnel .pf-db-num{width:110px;flex:none;text-align:right;color:var(--pf-ink);font-weight:600}
+  #personnel .pf-db-num em{font-style:normal;color:var(--pf-ink3);font-size:11px;margin-left:4px}
+  #personnel .pf-chart-box{height:300px;margin-bottom:8px}
+  #personnel .pf-chart-note{font-size:12px;color:var(--pf-ink2);line-height:1.65;margin-top:4px}
+  #personnel .pf-chart-meta{font-size:12px;color:var(--pf-ink2);line-height:1.8;margin-top:8px;padding:10px 12px;background:#f8fafc;border-left:3px solid var(--pf-line2);border-radius:6px}
+  #personnel .pf-chart-meta b{color:var(--pf-ink);font-weight:600}
+  #personnel .pf-chart-meta .pf-src{color:var(--pf-brand)}
+  #personnel .pf-chart-meta .pf-algo{color:#b8860b}
+  #personnel .pf-chart-meta .pf-chk{color:#0f6e56}
+  #personnel .pf-src-links{font-size:12px;color:var(--pf-ink2);margin-top:14px;padding-top:10px;border-top:1px dashed var(--pf-line);line-height:2.2}
+  #personnel .pf-src-links a{color:var(--pf-brand);text-decoration:none;margin-right:12px;white-space:nowrap}
+  #personnel .pf-src-links a:hover{text-decoration:underline}
+  #personnel .pf-src-links .pf-src-title{color:var(--pf-ink2);font-weight:600}
+  #personnel .pf-grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:720px){#personnel .pf-grid2{grid-template-columns:1fr}}
+  #personnel .pf-conclusion{background:linear-gradient(180deg,#f8fafc,#fff);border:1px solid var(--pf-line);border-left:4px solid var(--pf-brand);border-radius:var(--r-lg);padding:20px 24px}
+  #personnel .pf-conclusion h3{font-size:15px;font-weight:700;color:var(--pf-brand);margin-bottom:14px}
+  #personnel .pf-concl-item{display:flex;gap:10px;margin-bottom:12px;font-size:13px;line-height:1.7}
+  #personnel .pf-concl-item .pf-no{flex:none;width:22px;height:22px;border-radius:50%;background:var(--pf-brand);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px;box-shadow:0 2px 6px rgba(12,68,124,.25)}
+  #personnel .pf-concl-item .pf-txt{color:var(--pf-ink2)}
+  #personnel .pf-concl-item .pf-txt b{color:var(--pf-ink)}
+  #personnel .pf-concl-item .pf-txt .pf-hi{color:#db2777;font-weight:600}
+  #personnel .pf-eff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  #personnel .pf-eff-hero{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#eff6ff,#f8fafc);border:1px solid var(--pf-line);border-radius:var(--r);padding:18px 20px}
+  #personnel .pf-eff-hero .pf-lbl{font-size:12px;color:var(--pf-ink3)}
+  #personnel .pf-eff-hero .pf-val{font-size:30px;font-weight:800;color:var(--pf-brand);margin-top:2px}
+  #personnel .pf-eff-hero .pf-val .pf-unit{font-size:14px;font-weight:600;color:var(--pf-ink2);margin-left:2px}
+  #personnel .pf-eff-hero .pf-formula{font-size:12px;color:var(--pf-ink2);margin-top:4px}
+  #personnel .pf-eff-card{background:#f8fafc;border:1px solid var(--pf-line);border-radius:var(--r);padding:16px 18px;transition:border-color var(--t)}
+  #personnel .pf-eff-card:hover{border-color:var(--pf-brand)}
+  #personnel .pf-eff-card h4{font-size:14px;font-weight:700;margin-bottom:10px;color:var(--pf-brand)}
+  #personnel .pf-eff-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0;border-bottom:1px dashed var(--pf-line)}
+  #personnel .pf-eff-row:last-child{border-bottom:none}
+  #personnel .pf-eff-row .pf-k{color:var(--pf-ink2)}
+  #personnel .pf-eff-row .pf-v{font-weight:600;color:var(--pf-ink);text-align:right}
+  #personnel .pf-eff-row .pf-v.pf-est{color:#b8860b}
+  #personnel .pf-eff-note{font-size:11px;color:var(--pf-ink3);margin-top:8px;line-height:1.7}
+  @media(max-width:720px){#personnel .pf-eff-grid{grid-template-columns:1fr}}
+  #personnel .pf-jobs-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  #personnel .pf-jkpi{background:#f8fafc;border:1px solid var(--pf-line);border-radius:var(--r);padding:14px 16px;transition:transform var(--t),box-shadow var(--t)}
+  #personnel .pf-jkpi:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  #personnel .pf-jkpi .pf-lbl{font-size:12px;color:var(--pf-ink3)}
+  #personnel .pf-jkpi .pf-val{font-size:24px;font-weight:800;margin-top:4px}
+  #personnel .pf-jkpi .pf-sub{font-size:11px;color:var(--pf-ink3);margin-top:2px}
+  #personnel .pf-jkpi.pf-hot .pf-val{color:#db2777}
+  #personnel .pf-jobs-rd{padding:18px;background:linear-gradient(135deg,#fff7ed,#fffbeb);border:1px solid #f0d9b0;border-radius:var(--r);margin-bottom:8px}
+  #personnel .pf-jobs-rd .pf-rd-num{font-size:34px;font-weight:800;color:#db2777}
+  #personnel .pf-jobs-rd .pf-rd-lbl{font-size:12px;color:var(--pf-ink2);margin-top:4px}
+  #personnel .pf-jobs-flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
+  #personnel .pf-jf{background:#f8fafc;border:1px solid var(--pf-line);border-radius:var(--r);padding:12px 14px;text-align:center;transition:transform var(--t)}
+  #personnel .pf-jf:hover{transform:translateY(-2px)}
+  #personnel .pf-jf .pf-v{font-size:20px;font-weight:800}
+  #personnel .pf-jf .pf-v.pf-up{color:var(--pf-join)}
+  #personnel .pf-jf .pf-v.pf-down{color:var(--pf-leave)}
+  #personnel .pf-jf .pf-l{font-size:11px;color:var(--pf-ink3);margin-top:2px}
+  #personnel .pf-jobs-cross{margin-top:14px;font-size:12px;color:var(--pf-ink2);line-height:1.8;padding:12px 14px;background:#f8fafc;border-radius:var(--r-sm)}
+  #personnel .pf-jobs-cross b{color:var(--pf-ink)}
+  @media(max-width:720px){#personnel .pf-jobs-kpis,#personnel .pf-jobs-flow{grid-template-columns:repeat(2,1fr)}}
+  #personnel .pf-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+  #personnel .pf-chip{font-size:12px;padding:5px 14px;border-radius:999px;border:1px solid var(--pf-line2);background:#fff;color:var(--pf-ink2);cursor:pointer;user-select:none;transition:all var(--t)}
+  #personnel .pf-chip:hover{border-color:var(--pf-brand);color:var(--pf-brand);box-shadow:0 2px 8px rgba(29,78,216,.10)}
+  #personnel .pf-chip.pf-on{background:var(--pf-brand);color:#fff;border-color:var(--pf-brand);box-shadow:0 2px 8px rgba(12,68,124,.25)}
+  #personnel .pf-tl{position:relative;padding-left:24px}
+  #personnel .pf-tl::before{content:"";position:absolute;left:8px;top:4px;bottom:4px;width:2px;background:linear-gradient(180deg,var(--pf-blue),var(--pf-line2));border-radius:1px}
+  #personnel .pf-ev{position:relative;margin-bottom:14px;border:1px solid var(--pf-line);border-radius:var(--r);padding:14px 16px;background:#fff;cursor:pointer;transition:transform var(--t),box-shadow var(--t)}
+  #personnel .pf-ev:hover{transform:translateX(3px);box-shadow:var(--shadow)}
+  #personnel .pf-ev::before{content:"";position:absolute;left:-20px;top:16px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--pf-ink3);box-shadow:0 0 0 3px rgba(100,116,139,.12)}
+  #personnel .pf-ev.pf-t-join::before{border-color:var(--pf-join);box-shadow:0 0 0 3px rgba(5,150,105,.12)}
+  #personnel .pf-ev.pf-t-leave::before{border-color:var(--pf-leave);box-shadow:0 0 0 3px rgba(220,38,38,.12)}
+  #personnel .pf-ev.pf-t-promote::before{border-color:var(--pf-promote);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  #personnel .pf-ev.pf-t-transfer::before{border-color:var(--pf-transfer)}
+  #personnel .pf-ev .pf-row1{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+  #personnel .pf-ev .pf-date{font-size:12px;color:var(--pf-ink3);font-weight:600}
+  #personnel .pf-tag{font-size:11px;font-weight:700;padding:2px 9px;border-radius:5px}
+  #personnel .pf-tag.pf-t-join{background:var(--pf-join-bg);color:var(--pf-join)}
+  #personnel .pf-tag.pf-t-leave{background:var(--pf-leave-bg);color:var(--pf-leave)}
+  #personnel .pf-tag.pf-t-promote{background:var(--pf-promote-bg);color:var(--pf-promote)}
+  #personnel .pf-tag.pf-t-transfer{background:var(--pf-transfer-bg);color:var(--pf-transfer)}
+  #personnel .pf-tag.pf-warn{background:var(--pf-warn-bg);color:var(--pf-warn)}
+  #personnel .pf-ev .pf-title{font-size:14px;font-weight:600;margin-top:4px}
+  #personnel .pf-ev .pf-desc{font-size:12px;color:var(--pf-ink2);margin-top:2px}
+  #personnel .pf-roles{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  #personnel .pf-role{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;color:var(--pf-ink2);background:#f1f5f9;border:1px solid var(--pf-line);border-radius:999px;padding:1px 9px;line-height:1.7;white-space:nowrap}
+  #personnel .pf-role::before{content:"曾任";font-size:10px;color:var(--pf-ink3)}
+  #personnel .pf-role .pf-rv{font-size:10px;color:var(--pf-brand);background:var(--pf-bg);border:1px solid var(--pf-line);border-radius:4px;padding:0 4px;margin-left:1px;font-weight:600}
+  #personnel .pf-role.pf-more{color:var(--pf-ink3);background:transparent;border-style:dashed}
+  #personnel .pf-role.pf-more::before{content:""}
+  #personnel .pf-ev .pf-foot{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
+  #personnel .pf-src{font-size:11px;color:var(--pf-ink3);background:var(--pf-bg);padding:1px 8px;border-radius:4px}
+  #personnel a.pf-src{text-decoration:none;color:var(--pf-brand);background:#eff6ff}
+  #personnel a.pf-src:hover{text-decoration:underline}
+  #personnel .pf-conf{font-size:11px;font-weight:600;color:var(--pf-ink2)}
+  #personnel .pf-st{font-size:11px;font-weight:600;padding:2px 9px;border-radius:5px;margin-left:auto}
+  #personnel .pf-st.pf-auto{background:var(--pf-bg);color:var(--pf-ink3)}
+  #personnel .pf-st.pf-review{background:#fff3cd;color:#8a6d1a}
+  #personnel .pf-st.pf-confirmed{background:var(--pf-join-bg);color:var(--pf-join)}
+  #personnel .pf-st.pf-rejected{background:var(--pf-leave-bg);color:var(--pf-leave)}
+  #personnel .pf-ev-detail{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--pf-line2);font-size:12px;color:var(--pf-ink2)}
+  #personnel .pf-ev.pf-open .pf-ev-detail{display:block}
+  #personnel .pf-ev-detail .pf-row{margin-bottom:6px}
+  #personnel .pf-ev-detail .pf-k{color:var(--pf-ink3);margin-right:6px}
+  #personnel .pf-btn{font-size:11px;padding:4px 12px;border-radius:6px;border:1px solid var(--pf-line2);background:#fff;color:var(--pf-ink2);cursor:pointer;margin-right:6px;transition:all var(--t)}
+  #personnel .pf-btn:hover{transform:translateY(-1px)}
+  #personnel .pf-btn.pf-ok:hover{border-color:var(--pf-join);color:var(--pf-join);background:var(--pf-join-bg)}
+  #personnel .pf-btn.pf-danger:hover{border-color:var(--pf-leave);color:var(--pf-leave);background:var(--pf-leave-bg)}
+  #personnel .pf-empty{text-align:center;color:var(--pf-ink3);padding:30px 0;font-size:13px}
+
+  /* ===== 注册证/专利/临床（#certs · cp- 前缀） ===== */
+  #certs{
+    --cp-card:#ffffff; --cp-ink:#0f172a; --cp-ink2:#334155; --cp-ink3:#64748b;
+    --cp-line:#e4e8f0; --cp-brand:#0c447c; --cp-blue:#2563eb;
+    --cp-confirm:#059669; --cp-confirm-bg:#ecfdf5;
+    --cp-warn:#d97706; --cp-warn-bg:#fffbeb;
+    --cp-law:#dc2626; --cp-law-bg:#fef2f2;
+  }
+  #certs .cp-card{background:var(--cp-card);border:1px solid var(--cp-line);border-radius:var(--r-lg);padding:18px 22px;margin-bottom:18px;box-shadow:var(--shadow);transition:transform var(--t),box-shadow var(--t)}
+  #certs .cp-card:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+  #certs .cp-sec-title{font-size:14px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--cp-ink)}
+  #certs .cp-sec-title .cp-hint{font-size:11px;color:var(--cp-ink3);font-weight:400}
+  #certs .cp-mod-tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--cp-blue),#1d4ed8);padding:2px 10px;border-radius:5px;margin-right:6px;box-shadow:0 2px 6px rgba(37,99,235,.25)}
+  #certs .cp-badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:5px;white-space:nowrap}
+  #certs .cp-badge.confirm{background:var(--cp-confirm-bg);color:var(--cp-confirm)}
+  #certs .cp-badge.expired{background:var(--cp-law-bg);color:var(--cp-law)}
+  #certs .cp-badge.pending{background:var(--cp-warn-bg);color:var(--cp-warn)}
+  #certs .cp-badge.verified{background:var(--cp-confirm-bg);color:var(--cp-confirm)}
+  #certs .cp-table-wrap{overflow-x:auto;border-radius:var(--r)}
+  #certs table.cp-table{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
+  #certs table.cp-table th{background:#f8fafc;color:var(--cp-ink2);font-weight:700;text-align:left;padding:10px 12px;border-bottom:2px solid var(--cp-line);white-space:nowrap;font-size:12px;letter-spacing:.3px}
+  #certs table.cp-table td{padding:10px 12px;border-bottom:1px solid var(--cp-line);vertical-align:top;line-height:1.55}
+  #certs table.cp-table tr:hover td{background:#f8fafc}
+#certs table.cp-table.cp-compact th,#certs table.cp-table.cp-compact td{padding:6px 10px;font-size:12.5px;line-height:1.4}
+#certs table.cp-table.cp-compact th{font-size:11.5px}
+#certs tr.cp-summary-row{cursor:pointer;transition:background .12s}
+#certs tr.cp-summary-row:hover td{background:#eef2f7}
+#certs tr.cp-summary-row.open td{background:#e6edf7}
+#certs tr.cp-detail-row{display:none;background:#f8fafc}
+#certs tr.cp-detail-row.open{display:table-row}
+#certs tr.cp-detail-row>td{padding:8px 14px 14px;border-top:1px dashed var(--cp-line);background:#f8fafc}
+#certs .cp-toggle{display:inline-block;width:13px;text-align:center;color:var(--cp-brand);font-weight:700;user-select:none;margin-right:4px;font-size:12px}
+#certs tr.cp-summary-row .cp-toggle::before{content:"+"}
+#certs tr.cp-summary-row.open .cp-toggle::before{content:"−"}
+#certs .cp-prod{font-weight:600;color:var(--cp-ink)}
+#certs .cp-prod .cp-model{font-weight:400;color:#889;font-size:11.5px;margin-left:4px}
+#certs .cp-auth{font-weight:400;color:#889;font-size:11px}
+#certs .cp-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;font-size:12px;color:var(--cp-ink2);padding:4px 0 2px;line-height:1.7}
+#certs .cp-detail-grid b{color:var(--cp-ink);font-weight:600;margin-right:6px}
+#certs .cp-detail-grid .full{grid-column:1/-1}
+#certs .cp-src{font-size:11px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--cp-line)}
+#certs .cp-src a{color:var(--cp-brand);margin-right:12px}
+#certs .cp-badge.planned{background:#e0e7ff;color:#3730a3}
+#certs .cp-nct{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:var(--cp-brand);font-weight:600;white-space:nowrap}
+  #certs .cp-region{font-weight:700;color:var(--cp-brand);white-space:nowrap}
+  #certs .cp-regno{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:600;color:var(--cp-ink);white-space:nowrap}
+  #certs .cp-kv{font-size:13px;line-height:1.9;color:var(--cp-ink2)}
+  #certs .cp-kv b{color:var(--cp-ink)}
+  #certs .cp-note{font-size:12px;color:var(--cp-ink3);margin-top:12px;line-height:1.7}
+  #certs .cp-note a{color:var(--cp-brand)}
+  #certs .cp-src-links{font-size:12px;color:var(--cp-ink2);margin-top:12px;padding-top:10px;border-top:1px dashed var(--cp-line);line-height:2.2}
+  #certs .cp-src-links a{color:var(--cp-brand);margin-right:12px;white-space:nowrap}
+  #certs .cp-src-links a:hover{text-decoration:underline}
+  #certs .cp-src-links .cp-src-title{font-weight:600;color:var(--cp-ink2)}
+  #certs .cp-warn-line{border-left:4px solid var(--cp-law);background:linear-gradient(90deg,#fff5f5,#fff);border-radius:var(--r);padding:14px 18px;font-size:13px;color:var(--cp-ink2);line-height:1.8;box-shadow:0 1px 3px rgba(220,38,38,.06)}
+  #certs .cp-warn-line b{color:var(--cp-law)}
+
+  /* ===== 全球布局（#global · gl- 前缀） ===== */
+  #global{
+    --gl-card:#ffffff; --gl-ink:#0f172a; --gl-ink2:#334155; --gl-ink3:#64748b;
+    --gl-line:#e4e8f0; --gl-brand:#0c447c; --gl-blue:#2563eb;
+  }
+  #global .gl-card{background:var(--gl-card);border:1px solid var(--gl-line);border-radius:var(--r-lg);padding:18px 22px;box-shadow:var(--shadow);transition:transform var(--t),box-shadow var(--t)}
+  #global .gl-card:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+  #global .gl-sec-title{font-size:14px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--gl-ink)}
+  #global .gl-sec-title .gl-hint{font-size:11px;color:var(--gl-ink3);font-weight:400}
+  #global .gl-mod-tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--gl-blue),#1d4ed8);padding:2px 10px;border-radius:5px;margin-right:6px;box-shadow:0 2px 6px rgba(37,99,235,.25)}
+  #global .gl-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
+  @media(max-width:900px){#global .gl-layout{grid-template-columns:1fr}}
+  #global .gl-map{height:580px;background:radial-gradient(120% 100% at 50% 40%,#17355f 0%,#0e2342 55%,#0a1830 100%);border:1px solid var(--gl-line);border-radius:var(--r);overflow:hidden;position:relative;cursor:grab;touch-action:pan-y}
+  #global .gl-map:active{cursor:grabbing}
+  #global .gl-map canvas{display:block}
+  @media(max-width:900px){#global .gl-map{height:420px}}
+  #global .gl-map-fallback{padding:40px 20px;text-align:center;color:#cbd5e1;font-size:13px;line-height:1.8}
+  #global .gl-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  #global .gl-chip{font-size:12px;padding:6px 14px;border-radius:999px;border:1px solid #d5dae3;background:#fff;color:var(--gl-ink2);cursor:pointer;user-select:none;transition:all var(--t)}
+  #global .gl-chip:hover{border-color:var(--gl-brand);color:var(--gl-brand);box-shadow:0 2px 8px rgba(12,68,124,.10)}
+  #global .gl-chip.gl-on{background:linear-gradient(135deg,var(--gl-brand),#1e3a8a);color:#fff;border-color:var(--gl-brand);box-shadow:0 2px 10px rgba(12,68,124,.30)}
+  #global .gl-detail{background:#f8fafc;border:1px solid var(--gl-line);border-radius:var(--r);padding:16px 18px;font-size:13px;line-height:1.8}
+  #global .gl-detail.anim{animation:glFadeIn .32s ease}
+  @keyframes glFadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  #global .gl-detail h4{font-size:14px;font-weight:700;color:var(--gl-brand);margin-bottom:8px}
+  #global .gl-detail .gl-entity{font-weight:600;color:var(--gl-ink)}
+  #global .gl-detail ul{list-style:none;margin-top:8px}
+  #global .gl-detail li{position:relative;padding-left:14px;margin:6px 0;color:var(--gl-ink2)}
+  #global .gl-detail li::before{content:"";position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gl-blue);opacity:.7}
+  #global .gl-detail .gl-date{color:var(--gl-ink3);font-size:12px;font-weight:600}
+  #global .gl-detail .gl-empty{color:var(--gl-ink3)}
+  #global .gl-note{font-size:12px;color:var(--gl-ink3);margin-top:14px;line-height:1.7}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  }
+  @media print{ .navbar,.tl-toggle{display:none !important} body{padding-top:0} }
+</style>
+<script src="data/personnel_data.js"></script>
+<script src="data/jobs_data.js"></script>
+<script src="data/certs_patents.js"></script>
+<script src="data/countries_data.js"></script>
+<script src="data/countries_borders.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主内容</a>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand"><span class="logo">IN</span>InMode 监控看板<small>NASDAQ: INMD</small></div>
+    <button class="nav-toggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#overview" class="active">总览</a></li>
+      <li><a href="#products">产品</a></li>
+      <li><a href="#global">全球布局</a></li>
+      <li><a href="#monitor">三线监控</a></li>
+      <li><a href="#certs">注册/专利</a></li>
+      <li><a href="#personnel">人员监控</a></li>
+      <li><a href="#timeline">时间线</a></li>
+      <li class="nav-portal"><a href="index.html">↩ 情报站首页</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+<div class="brand-banner" id="overview">
+  <div class="wrap">
+    <div class="bb-inner">
+      <div class="bb-logo">IN</div>
+      <div class="bb-text">
+        <h1 class="bb-name">InMode Ltd.</h1>
+        <div class="bb-sub">Israel-based Medical Aesthetic RF Leader · 情报监控</div>
+      </div>
+      <div class="bb-tagline">心系精准，普及高端射频</div>
+    </div>
+    <div class="bb-caps">NASDAQ: INMD · 2008 成立 · 以色列约克尼穆 · 全球装机 30,900+（2025） · 10+ 项 FDA 批准技术</div>
+    <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <span style="background:#ffd166;color:#0C447C;font-weight:800;font-size:12px;padding:3px 12px;border-radius:999px;letter-spacing:.3px">私有化博弈 · 特别委员会已停止活动（要约均到期） · 股价 ¥86.9（-0.31%）</span>
+      <span style="color:#B5D4F4;font-size:12px;font-weight:600">数据截止 2026-11-11 · 本页更新于 2026-12-03（自动化）</span>
+    </div>
+    <div style="margin-top:8px;font-size:11.5px;color:#a9c8ec">💰 本页金额均按固定汇率 <b style="color:#fff">1 USD = 6.78 CNY</b>（央行中间价 6.7841，2026-08-24）换算为人民币；美股股价/要约价/EPS 原为美元计价，此处为换算参考值。股价 $12.82 为 2026-12-02 收盘价（较 12-01 收盘 $12.86 跌 0.31%，开 12.84、高 12.89、低 12.71、成交量 367,277 股、成交额 $4,701,842；量能较前一交易日 84.9 万股回落至 36.7 万股；行情源：腾讯美股行情历史走势 gu.qq.com + 美股行情指标 + Yahoo Finance 三源一致；区间最低 $12.40 出现在 2026-11-20 不变）。另：2026-12-03 美股尚未开盘，故最新收盘价即 12-02 的 $12.82（来源：腾讯美股行情 gu.qq.com / Yahoo Finance，2026-12-02 16:00 ET 收盘）。另：公司 2026-10-13 经 PR Newswire 公告 Q3 2026 初步营收 $91.8M-$92.0M、重申全年指引 $365M-$375M，并将 Q3 业绩披露日定为 11-11（此前 TipRanks 标注 10-28），因特别委员会仍在评估战略提案，本次不举办电话会/网络直播。另：M.N. Business Strategy 要约已于 2026-09-15 按条款到期失效，公司 09-16 经 <a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326004524/zk2636120.htm" target="_blank" rel="noopener" style="color:#B5D4F4">SEC 6-K</a> 确认未与 M.N. 达成任何协议。另：2026-10-19 Steel Partners 发布公开信，将其 $16.75/股全现金要约的截止日定为 2026-10-30（CEO 要约 09-15 失效后，Steel 现为唯一在手的收购要约）；公开信指责董事会拒绝善意接洽、以撤销对董事个人的诉讼作为尽职调查前提，称此举违反受托义务（相关方主张，未经司法机关或监管机构最终认定；来源：Business Wire / Yahoo Finance 2026-10-19）。另：2026-10-21 CEO Mizrahy 经 SEC 提交 Schedule 13D/A 第 6 号修订，披露其持有 4,299,226 股普通股（占 7.90%），并确认 M.N. 要约于 09-15 到期且未延长（来源：SEC EDGAR Schedule 13D/A Amendment No. 6，2026-10-21；证券之星 / WhaleWisdom 同步报道）。</div>
+  </div>
+</div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <div class="metrics six">
+    <div class="metric biz"><div class="k">全球装机量</div><div class="v">30,900 台</div><div class="n">2025 末累计 · <a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326000377/0001178913-26-000377-index.htm" target="_blank" rel="noopener">SEC 20-F</a> · 确证</div></div>
+    <div class="metric warn"><div class="k">隐含 ASP</div><div class="v">≈ ¥49.6万</div><div class="n">跨期均值 · <a href="#monitor">算法</a> · 推算</div></div>
+    <div class="metric fin"><div class="k">2025 总营收</div><div class="v">¥25.1亿</div><div class="n">FY25 GAAP · <a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326000375/exhibit_99-1.htm" target="_blank" rel="noopener">SEC 6-K</a> · 确证</div></div>
+    <div class="metric fin"><div class="k">耗材占比</div><div class="v">22.0%</div><div class="n">耗材 / 总营收 · <a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326000377/0001178913-26-000377-index.htm" target="_blank" rel="noopener">SEC 20-F</a> · 确证</div></div>
+    <div class="metric warn"><div class="k">CEO 要约（已到期）</div><div class="v">¥109.8</div><div class="n">$16.20/股 · 09-15 到期失效 · <a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326004524/zk2636120.htm" target="_blank" rel="noopener">SEC 6-K</a> · 确证</div></div>
+    <div class="metric accent"><div class="k">Q3 2026 营收</div><div class="v">¥6.2亿</div><div class="n">Q3'26 GAAP · <a href="https://www.prnewswire.com/news-releases/inmode-reports-third-quarter-2026-financial-results-quarterly-gaap-revenues-of-92-1-million-reaffirms-full-year-2026-financial-outlook-302935662.html" target="_blank" rel="noopener">PR Newswire</a> · 确证</div></div>
+  </div>
+
+  <div class="card kv-card">
+    <h4>公司基本盘 · 速览</h4>
+    <div class="kv">
+      <div class="kv-row"><span class="kv-k">全称</span><span class="kv-v">InMode Ltd.（NASDAQ: INMD）</span></div>
+      <div class="kv-row"><span class="kv-k">上市 / 总部</span><span class="kv-v">2019 纳斯达克 · 以色列约克尼穆</span></div>
+      <div class="kv-row"><span class="kv-k">CEO / CTO</span><span class="kv-v">Moshe Mizrahy / Michael Kreindel（联合创始人）</span></div>
+      <div class="kv-row"><span class="kv-k">装机量（2025）</span><span class="kv-v">全球约 30,900 台</span></div>
+      <div class="kv-row"><span class="kv-k">主营</span><span class="kv-v">RFAL 射频（微创 + 无创 + 免手持）</span></div>
+      <div class="kv-row"><span class="kv-k">应用领域</span><span class="kv-v">整形外科 / 皮肤科 / 妇科 / 耳鼻喉科 / 眼科</span></div>
+      <div class="kv-row"><span class="kv-k">FDA 状态</span><span class="kv-v">10+ 项 FDA 批准技术</span></div>
+      <div class="kv-row"><span class="kv-k">财务健康</span><span class="kv-v">P/E ≈ 12 倍 · 净现金 ¥28.6亿 · 持续回购</span></div>
+    </div>
+    <div class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326000377/0001178913-26-000377-index.htm" target="_blank" rel="noopener">Form 20-F（FY2025，2026-02-10 提交）</a> / <a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326003831/exhibit_99-1.htm" target="_blank" rel="noopener">SEC 6-K（2026-08-05）</a>。装机量、营收、FDA 状态为官方披露口径（确证）；净现金 = 总现金 − 总负债（推算）。</div>
+  </div>
+
+  
+<section class="block" id="products">
+    <div class="sec-head"><h2>产品与管线</h2><span class="desc">明星产品 + 审批/新品管线 + 战略解读（威胁等级为定性研判，非公司披露）</span></div>
+
+    <div class="snap-grid four">
+      <div class="snap-card">
+        <div class="snap-head"><h3><a href="https://www.inmodemd.com/workstation/morpheus8/" target="_blank" rel="noopener" style="color:inherit">Morpheus8</a></h3><span class="snap-tag" style="background:#fdecea;color:#f87171;border-color:#f4c8c3">威胁 高</span></div>
+        <img class="prod-img" src="assets/inmode/Morpheus8.png" alt="Morpheus8" loading="lazy"><ul><li>射频微针 · 销量支柱，涉专利诉讼</li></ul>
+      </div>
+      <div class="snap-card">
+        <div class="snap-head"><h3><a href="https://www.inmodemd.com/workstation/define/" target="_blank" rel="noopener" style="color:inherit">钻石超塑 FORMA</a></h3><span class="snap-tag" style="background:#fdecea;color:#f87171;border-color:#f4c8c3">威胁 高</span></div>
+        <img class="prod-img" src="assets/inmode/Forma.png" alt="钻石超塑 FORMA" loading="lazy"><ul><li>无创身体塑形</li></ul>
+      </div>
+      <div class="snap-card">
+        <div class="snap-head"><h3><a href="https://www.inmodemd.com/workstation/igniterf/" target="_blank" rel="noopener" style="color:inherit">BodyTite</a></h3><span class="snap-tag" style="background:#fff4e6;color:#f59e0b;border-color:#f0d9b0">威胁 中</span></div>
+        <img class="prod-img" src="assets/inmode/BodyTite.png" alt="BodyTite" loading="lazy"><ul><li>RFAL 微创身体轮廓</li></ul>
+      </div>
+      <div class="snap-card">
+        <div class="snap-head"><h3><a href="https://www.inmodemd.com/workstation/optimas-max/" target="_blank" rel="noopener" style="color:inherit">Optimas</a></h3><span class="snap-tag" style="background:#fff4e6;color:#f59e0b;border-color:#f0d9b0">威胁 中</span></div>
+        <img class="prod-img" src="assets/inmode/Optimas.png" alt="Optimas" loading="lazy"><ul><li>多功能平台 · 装机主力</li></ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>管线与审批进展</h4>
+      <div class="table-scroll"><table class="fintab">
+        <thead><tr><th>产品 / 技术</th><th>方向</th><th>状态</th><th>来源</th></tr></thead>
+        <tbody>
+          <tr><td>铒激光</td><td>补充皮秒 / CO₂ 激光</td><td>预计 1–2 月内提交 FDA</td><td>SEC 6-K</td></tr>
+          <tr><td>钻石超塑 XL</td><td>脂肪抗衰</td><td>2026-07 已发布</td><td>行业媒体</td></tr>
+          <tr><td>Pico / Solaria CO₂</td><td>激光产品线</td><td>已上市</td><td>官网</td></tr>
+          <tr><td>ApexRF</td><td>射频平台</td><td>已见于 Serendia 诉状被诉产品清单，具体注册/上市状态待核实</td><td>CourtListener</td></tr>
+        </tbody>
+      </table></div>
+      <div class="src">注：APX RF 未在官网/公开披露中确证，标「待核实」；不臆造未披露产品。分产品收入份额未披露，不臆造具体数字。</div>
+    </div>
+
+    <div class="card">
+      <h4>产品战略解读<span class="ib-badge infer">分析·推断</span></h4>
+      <ul>
+        <li><b>射频 + 激光 + 代理混合路线</b>：产品矩阵覆盖射频（RFAL）+ 激光（Solaria / Pico）+ 多技术平台（确证）。</li>
+        <li><b>GLP-1 减重后皮肤松弛叙事</b>：减重药潮下，紧肤/塑形设备或受益（分析推断，非公司官方口径）。</li>
+      </ul>
+    </div>
+  </section>
+
+  
+<section class="block" id="global">
+    <div class="sec-head"><h2>全球布局</h2><span class="desc">已进入市场点亮 · 点击国家查看该地区企业活动与新闻（来源可点击溯源）</span></div>
+
+    <div class="gl-card">
+      <div class="gl-sec-title"><span><span class="gl-mod-tag">全球</span>子公司 / 办事处分布（20-F Exhibit 8.1 确证）</span><span class="gl-hint" id="glCountHint"></span></div>
+      <div class="gl-layout">
+        <div>
+          <div class="gl-map" id="glMap" role="img" aria-label="InMode 全球市场分布 3D 地球，点击国家查看该地区企业活动与新闻"></div>
+        </div>
+        <div>
+          <div class="gl-chips" id="glChips"></div>
+          <div class="gl-detail" id="glDetail"></div>
+        </div>
+      </div>
+      <div class="gl-note" id="glNote"></div>
+    </div>
+  </section>
+
+  
+<section class="block" id="monitor">
+    <div class="sec-head"><h2>三线详解</h2><span class="desc">一次看一条；上方速览与总览始终可见</span></div>
+
+    <div class="tabs" role="tablist" aria-label="三线监控切换">
+      <div class="tab biz active" data-panel="biz" role="tab" id="tab-biz" aria-selected="true" aria-controls="biz"><span class="dot" style="background:var(--biz)">业</span><span><div class="t-title">业务线</div><div class="t-sub">产品 / 技术 / 研发 / 市场</div></span><span class="tag-main" style="background:var(--brand)">主线</span></div>
+      <div class="tab fin" data-panel="fin" role="tab" id="tab-fin" aria-selected="false" aria-controls="fin"><span class="dot" style="background:var(--fin)">财</span><span><div class="t-title">财务线</div><div class="t-sub">财报 / 现金流 / 回购 / 估值</div></span></div>
+      <div class="tab law" data-panel="law" role="tab" id="tab-law" aria-selected="false" aria-controls="law"><span class="dot" style="background:var(--law)">法</span><span><div class="t-title">法务线</div><div class="t-sub">治理 / 诉讼 / 披露 / 专利</div></span><span class="tag-main">风险</span></div>
+    </div>
+
+    <!-- 业务线 -->
+    <div class="line panel active" id="biz" role="tabpanel" aria-labelledby="tab-biz">
+      <div class="panel-grid">
+        <div>
+          <div class="col-title" style="color:var(--biz)">基本盘</div>
+          <div class="card">
+            <h4>核心技术平台</h4>
+            <p>基于专有<b>射频（RFAL）</b>技术，提供微创与无创医疗美容解决方案，广泛用于<b>整形外科、皮肤科、妇科、耳鼻喉科、眼科</b>五大领域。</p>
+            <div class="pill-row"><span class="pill">RFAL 微创</span><span class="pill">无创射频</span><span class="pill">A.C.E 温控</span><span class="pill">HVP 脉冲波</span></div>
+            <div class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326000377/0001178913-26-000377-index.htm" target="_blank" rel="noopener">Form 20-F（FY2025）</a> / InMode 官网 technologies</div>
+          </div>
+          <div class="card">
+            <h4>技术路线收入构成<span class="ib-badge confirm">确证</span></h4>
+            <p>2025 年按技术路线拆分总营收：<b>微创 78%</b>（¥19.6亿）/ <b>无创 20%</b>（¥5.0亿，同比 +141%）/ <b>免手持 2%</b>（¥5017万）。产品组合正从微创向无创倾斜，是毛利率下探的原因之一。</p>
+            <div class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326000377/0001178913-26-000377-index.htm" target="_blank" rel="noopener">Form 20-F（FY2025，美元口径）</a>：微创 $289.0M（78%）/ 无创 $74.1M（20%，+141%）/ 免手持 $7.4M（2%）。详见「装机规模专项监控」技术路线收入构成图。</div>
+          </div>
+          <div class="card">
+            <h4>核心产品矩阵（12 个平台 · 按技术能量归类）</h4>
+            <p style="font-size:13px;color:var(--ink2);margin-bottom:2px">分产品精确装机量属<b>商业机密、未披露</b>；按<b>技术能量</b>归类（射频 / 激光 / 多能量），各产品标签标注侵入性（微创 / 无创 / 免手持）或用途（女性健康）。</p>
+            <div class="prod-group">
+              <div class="prod-g-title">射频（RF）· 核心主力</div>
+              <div class="prod-grid">
+                <div class="prod"><div class="p-head"><img class="p-logo" src="assets/inmode/logos/morpheus8.png" alt="Morpheus8" loading="lazy"><span class="p-name"><a href="https://www.inmodemd.com/workstation/morpheus8/" target="_blank" rel="noopener" style="color:inherit">Morpheus8</a></span><span class="p-tag tag-mi">微创</span><span class="p-star">明星</span></div><div class="p-desc">微针射频 · 面部/身体重塑 · 核心走量</div></div>
+                <div class="prod"><div class="p-head"><span class="p-name"><a href="https://www.inmodemd.com/workstation/igniterf/" target="_blank" rel="noopener" style="color:inherit">BodyTite</a></span><span class="p-tag tag-mi">微创</span></div><div class="p-desc">RFAL 溶脂 · 身体/面部轮廓</div></div>
+                <div class="prod"><div class="p-head"><span class="p-name"><a href="https://www.inmodemd.com/workstation/igniterf/" target="_blank" rel="noopener" style="color:inherit">EmbraceRF</a></span><span class="p-tag tag-mi">微创</span></div><div class="p-desc">皮下脂肪凝固 · 面部年轻化</div></div>
+                <div class="prod"><div class="p-head"><span class="p-name"><a href="https://www.inmodemd.com/workstation/evolvex/" target="_blank" rel="noopener" style="color:inherit">Contoura</a></span><span class="p-tag tag-ni">无创</span></div><div class="p-desc">身体塑形/减脂/紧肤</div></div>
+                <div class="prod"><div class="p-head"><img class="p-logo" src="assets/inmode/logos/evolvex.png" alt="EvolveX" loading="lazy"><span class="p-name"><a href="https://www.inmodemd.com/workstation/evolvex/" target="_blank" rel="noopener" style="color:inherit">EvolveX</a></span><span class="p-tag tag-hf">免手持</span></div><div class="p-desc">身体塑形+肌肉紧致</div></div>
+                <div class="prod"><div class="p-head"><span class="p-name"><a href="https://www.inmodemd.com/workstation/define/" target="_blank" rel="noopener" style="color:inherit">Evoke</a></span><span class="p-tag tag-hf">免手持</span></div><div class="p-desc">面部皮肤再生</div></div>
+                <div class="prod"><div class="p-head"><span class="p-name"><a href="https://www.inmodemd.com/workstation/define/" target="_blank" rel="noopener" style="color:inherit">钻石超塑 FORMA</a></span><span class="p-tag tag-ni">无创</span></div><div class="p-desc">嫩肤/紧致 · 中国主推</div></div>
+                <div class="prod"><div class="p-head"><span class="p-name"><a href="https://www.inmodemd.com/workstation/empowerrf/" target="_blank" rel="noopener" style="color:inherit">Votiva</a></span><span class="p-tag tag-wh">女性健康</span></div><div class="p-desc">私密健康（FormaV）</div></div>
+                <div class="prod"><div class="p-head"><img class="p-logo" src="assets/inmode/logos/empowerrf.png" alt="EmpowerRF" loading="lazy"><span class="p-name"><a href="https://www.inmodemd.com/workstation/empowerrf/" target="_blank" rel="noopener" style="color:inherit">EmpowerRF</a></span><span class="p-tag tag-wh">女性健康</span></div><div class="p-desc">盆底/尿失禁/GSM 平台</div></div>
+              </div>
+            </div>
+            <div class="prod-group">
+              <div class="prod-g-title">激光（Laser）</div>
+              <div class="prod-grid">
+                <div class="prod"><div class="p-head"><img class="p-logo" src="assets/inmode/logos/triton.png" alt="Triton" loading="lazy"><span class="p-name"><a href="https://www.inmodemd.com/workstation/triton/" target="_blank" rel="noopener" style="color:inherit">Triton</a></span><span class="p-tag tag-ni">无创</span></div><div class="p-desc">激光脱毛平台</div></div>
+                <div class="prod"><div class="p-head"><img class="p-logo" src="assets/inmode/logos/solaria.png" alt="Solaria CO₂" loading="lazy"><span class="p-name"><a href="https://www.inmodemd.com/workstation/solaria/" target="_blank" rel="noopener" style="color:inherit">Solaria CO₂</a></span><span class="p-tag tag-ni">无创</span></div><div class="p-desc">CO₂ 激光（官网确证）</div></div>
+              </div>
+            </div>
+            <div class="prod-group">
+              <div class="prod-g-title">多能量平台</div>
+              <div class="prod-grid">
+                <div class="prod"><div class="p-head"><img class="p-logo" src="assets/inmode/logos/optimas.png" alt="Optimas" loading="lazy"><span class="p-name"><a href="https://www.inmodemd.com/workstation/optimas-max/" target="_blank" rel="noopener" style="color:inherit">Optimas</a></span><span class="p-tag tag-multi">多能量</span></div><div class="p-desc">激光+射频+IPL 整合平台</div></div>
+              </div>
+            </div>
+            <p style="margin-top:12px;font-size:13.5px">按技术类别，Q2 收入占比：<b>微创 73%</b>（去年同期 78%）、<b>无创 26%</b>（去年同期 19%）、Hands-Free 1%——产品组合正向无创倾斜，是毛利率下探的原因之一。</p>
+            <div class="src">来源：InMode 官网 technologies / Form 20-F（2025 年报）/ SEC Form 6-K（2026-08-05）</div>
+          </div>
+        </div>
+        <div>
+          <div class="col-title" style="color:var(--biz)">新进展</div>
+          <div class="card">
+            <h4><span class="prio p1">P1</span>Morpheus8 Cool 新品上市</h4>
+            <p>2026-09-09 官方宣布推出 <b>Morpheus8 Cool</b>：主打 Cool Comfort Technology（智能管理热分布、大面积冷却尖端），在保持重塑效果的同时提升治疗舒适度与安全性；新增 Guided Mode（预设参数）/ Manual Mode（全自定义）交互界面。该手具<b>仅搭载新 Morpheus8MAX 可扩展平台</b>，此前已在拉斯维加斯 Insider Summit 亮相，CTO Kreindel 与 CMO Krieger 均出席背书——明星产品 Morpheus8 系列进入「舒适度竞赛」新阶段。</p>
+            <div class="src">来源：PR Newswire 官方新闻稿（2026-09-09，via Morningstar 转载）</div>
+          </div>
+          <div class="card">
+            <h4><span class="prio p2">高</span>铒激光新品 · FDA 审批</h4>
+            <p>据公司早期指引，铒激光设备预计在未来 1–2 个月内完成开发并提交 FDA 审批，用于<b>补充现有皮秒激光与 CO₂ 激光产品线</b>。获批时间线需以公司最新公告为准。</p>
+          </div>
+          <div class="card">
+            <h4><span class="prio p2">高</span>中国市场拓展</h4>
+            <p>公司已<b>激活广州休眠子公司</b>作为医美业务平台，并聘请本土经理人，需持续监控其专属产品线开发与全面运营的时间表。</p>
+            <p style="margin-top:8px;font-size:13.5px">地区维度：亚洲营收<b>创下季度纪录</b>（公司未披露具体金额）；美国资本设备业务「持续稳定」，国际资本设备收入同比 <span class="down">-14%</span>。</p>
+            <div class="src">来源：SEC Form 6-K（2026-08-05）</div>
+          </div>
+          <div class="card">
+            <h4><span class="prio p2">高</span>中国市场昆明双新品首发</h4>
+            <p>2026-08-23 昆明「InMode 城市会」：<b>钻石超塑 XL</b>（形体管理，INMODELIFT 技术延展至身体）与 <b>LUMECCA 钻石露美光</b>（IPL 平台，515–1200nm）双机首发；云南华美美莱获授西南/昆明首发机构，INMODE 授其「LUMECCA 全国首个临床培训基地」——中国市场本土化运营与新品落地持续加速。</p>
+            <div class="src">来源：中华网科技频道（2026-08-25，报道 08-23 启动会）</div>
+          </div>
+          <div class="card">
+            <h4><span class="prio p3">常规</span>学术会议与新品宣发</h4>
+            <p>关注全球医美学术会议（如近期南京「脂肪抗衰国际研讨会」）上的新品发布（如<b>钻石超塑 XL</b>）及市场推广动作。</p>
+          </div>
+          <div class="card">
+            <h4>监控要点</h4>
+            <ul>
+              <li><b>短期</b>：铒激光 FDA 提交时间、钻石超塑 XL 装机反馈</li>
+              <li><b>中期</b>：中国广州子公司专属产品线落地</li>
+              <li><b>信号</b>：无创收入占比攀升速度（Q2'26 已达 26%）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    
+  <div style="border-top:2px solid var(--biz);margin:18px 0 14px;padding-top:10px">
+    <h3 style="font-size:16px;font-weight:800;color:var(--biz);letter-spacing:-.2px">装机规模专项监控</h3>
+    <span style="font-size:12px;color:var(--ink3)">竞争情报：用公开代理指标推断装机规模，确证与推断严格区分</span>
+  </div>
+
+    <div class="card">
+      <p style="font-size:13px;color:var(--ink2)"><b>诚实声明：</b>精确到各产品线的装机数量属商业机密，公开渠道不可得。本板块只用公开代理指标做「有依据的推断」，并在视觉上区分<b>确证数据</b>（公司官方披露）与<b>推断数据</b>（代理指标推算）。</p>
+    </div>
+
+    <div class="panel-grid cols-3" style="gap:12px;margin:12px 0;align-items:stretch">
+      <div class="card" style="margin:0">
+        <h4>装机与耗材<span class="ib-badge confirm">确证</span></h4>
+        <ul>
+          <li>全球装机 ≈ <b>30,900 台</b>（2025-12-31 累计）</li>
+          <li>美国装机 <b>约 13,100 台</b>（约占 42%，<span class="mini-badge infer">推算</span>）</li>
+          <li>耗材收入：2025 全年 <b>¥5.5亿</b>（+3%）、Q2 2026 <b>¥1.5亿</b>（+13%，加速）</li>
+          <li>资本设备动能：美国 <span class="up">+6%</span> vs 国际 <span class="down">-14%</span>（Q2'26，亚洲创季度纪录）</li>
+        </ul>
+        <div class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326000377/0001178913-26-000377-index.htm" target="_blank" rel="noopener">Form 20-F（FY2025，全球装机 30,900 台）</a> / <a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326000375/exhibit_99-1.htm" target="_blank" rel="noopener">FY2025 财报 6-K</a> / <a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326003831/exhibit_99-1.htm" target="_blank" rel="noopener">Q2 2026 财报 6-K</a>。美国装机为推算：官方仅披露 2024 末美国约 11,860 台，2025 末美国分地区装机未披露。</div>
+      </div>
+      <div class="card" style="margin:0">
+        <h4>装机规模推断<span class="ib-badge infer">推断</span></h4>
+        <div class="table-scroll"><table class="fintab">
+          <thead><tr><th>维度</th><th>推断结论</th><th>置信度</th></tr></thead>
+          <tbody>
+            <tr><td>整体规模</td><td>约 3 万台量级（已确证）</td><td class="flat">确证</td></tr>
+            <tr><td>增长趋势</td><td>新增装机放缓、存量复购回升</td><td>中</td></tr>
+            <tr><td>产品线分布</td><td>微创为主力，无创快速扩张</td><td>中-高</td></tr>
+            <tr><td>区域分布</td><td>国际（欧洲）扩张快于美国</td><td>中</td></tr>
+          </tbody>
+        </table></div>
+        <div class="infer-row" style="margin-top:8px"><b>产品线分布：</b>分产品装机不可得，用技术路线收入占比代替——微创占收入 78% 为装机主力；无创收入 +141%（¥2.1亿→¥5.0亿），暗示无创装机快速扩张。<span class="conf-tag high">高</span></div>
+        <div class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326000377/0001178913-26-000377-index.htm" target="_blank" rel="noopener">Form 20-F（FY2025）</a> / <a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326000375/exhibit_99-1.htm" target="_blank" rel="noopener">FY2025 财报 6-K</a> / <a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326003831/exhibit_99-1.htm" target="_blank" rel="noopener">Q2 2026 财报 6-K</a>。本表为代理指标推断，非官方披露。</div>
+      </div>
+      <div class="card" style="margin:0">
+        <h4>趋势与 2026E<span class="ib-badge infer">推算</span></h4>
+        <p style="font-size:13px;color:var(--ink2);line-height:1.75">
+          <span style="color:var(--warn);font-weight:700">① 资本设备见顶回落。</span>2023 见顶 <b>¥27.9亿</b> 后降至 <b>¥19.6亿</b>（2025，-8%），设备市场趋饱和。<br/>
+          <span style="color:var(--warn);font-weight:700">② 耗材引擎加速。</span>耗材收入持续上行（¥4.1亿→¥5.5亿），营收占比 10.7%→<b>22.0%</b>，Q2'26 同比 +13% 提速。<br/>
+          <span style="color:var(--warn);font-weight:700">③ 2026E 推算。</span>锚定公司指引（¥24.8–25.4亿中值 ¥25.1亿）：耗材 ≈<b>¥6.1亿</b>、资本设备 ≈<b>¥19.0亿</b>、新增装机 ≈<b>3,837台</b>、年末累计 ≈<b>34,747台</b>。<span class="mini-badge infer">推算</span><br/>
+          <span style="font-size:11px;color:var(--ink3)">注：2026E 为基于<a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326003831/exhibit_99-1.htm" target="_blank" rel="noopener">公司指引（Q2 财报 6-K，$365–375M）</a>与既有趋势的推算，非官方预测；隐含 ASP ≈¥49.6万/台为跨期均值。</span>
+        </p>
+        </div>
+    </div>
+
+    <div class="card">
+      <h4>装机规模趋势解读<span class="ib-badge confirm">确证+推算</span></h4>
+      <div class="table-scroll"><table class="fintab">
+        <thead><tr><th>年份</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026E</th></tr></thead>
+        <tbody>
+          <tr><td>累计装机（台）</td><td>11,600</td><td>16,990</td><td>22,630</td><td>26,950</td><td>30,900</td><td>34,747</td></tr>
+          <tr><td>年新增（台）</td><td>4,370</td><td>5,390</td><td>5,640</td><td>4,320</td><td>3,960</td><td>3,837</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><b>累计装机 5 年近 3 倍</b>：11,600 → 30,900 台（端点确证），但<b>年新增 2023 见顶</b>（5,640 台）后连续回落。</li>
+        <li><b>动能切换</b>：增长由「新装机」转向「存量耗材复购」——耗材占比 10.7% → 22.0%（Q2'26 同比 +13%）。</li>
+        <li><b>ARPU 逐年下滑</b>：单台年耗材收入走低，耗材增长靠装机基数扩张而非单台复购效率提升。</li>
+      </ul>
+      <div class="src">2021 / 2025 末为官方披露（确证），其余年份为「资本设备收入 ÷ 隐含 ASP」推算（详见下方「推算算法说明」）；2026E 为指引推算。</div>
+    </div>
+
+    <div class="card">
+      <h4>装机与营收图表 <span style="margin-left:6px;font-size:11px;font-weight:700;color:var(--brand);background:var(--brand-bg);padding:2px 8px;border-radius:6px;vertical-align:1px">全球累计装机 ≈ 30,900 台</span></h4>
+      <div class="chart-grid">
+        <div class="chart-box">
+          <div class="chart-title">技术路线收入构成（微创 / 无创 / 免手持）</div>
+          <div class="echart" id="c3" style="width:100%;height:280px"></div>
+          <div class="chart-note">按技术路线营收占比拆分总营收；无创 2025 占比跃升至 20%（收入 +141%）</div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">资本设备收入 + 累计装机量（双轴）</div>
+          <div class="echart" id="c4" style="width:100%;height:280px"></div>
+          <div class="chart-note"><span style="color:#1f4fd8;font-weight:700">■</span> 资本设备收入（亿元）　<span style="color:#c2570b;font-weight:700">●</span> 累计装机（台）　<span style="color:#c2570b;font-weight:700">虚线 = 2026E 推算</span></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">年度趋势汇总（营收结构 + 总营收 + 耗材占比）</div>
+          <div class="echart" id="c5" style="width:100%;height:280px"></div>
+          <div class="chart-note"><span style="color:#1f4fd8;font-weight:700">■</span> 资本设备　<span style="color:#0d9488;font-weight:700">■</span> 耗材（亿元）　<span style="color:#f59e0b;font-weight:700">●</span> 总营收　<span style="color:#7c3aed;font-weight:700">●</span> 耗材占比（%）　<span style="color:#c2570b;font-weight:700">虚线 = 2026E</span></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">年新增装机量（推算）</div>
+          <div class="echart" id="c6" style="width:100%;height:280px"></div>
+          <div class="chart-note">年新增装机 = 资本设备收入 ÷ 隐含 ASP（推算）；2023 见顶后逐年回落，<span style="color:#c2570b;font-weight:700">虚线 = 2026E</span></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">单台装机耗材收入 ARPU（¥/台/年）</div>
+          <div class="echart" id="c7" style="width:100%;height:280px"></div>
+          <div class="chart-note">ARPU = 年度耗材收入 ÷ 平均装机量（推算）；逐年回落说明耗材增长主要靠装机基数扩张，而非单台复购效率提升</div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">推算算法说明（排除耗材的单价反推）</div>
+          <ul style="list-style:none;font-size:12px;color:var(--ink2);line-height:1.7;margin-top:4px">
+            <li style="margin:4px 0">① <b>隐含 ASP</b> = Σ资本设备收入(2022–2025) ÷ (2025末装机 − 2021末装机) = ¥95.7亿 ÷ 19,300 台 ≈ <b>¥49.6万/台</b>。分子只用「资本设备收入」排除耗材；误用总营收 ASP 会被高估到约 ¥130.2 万/台。</li>
+            <li style="margin:4px 0">② <b>年新增装机</b> = 资本设备收入(当年) ÷ 隐含 ASP。</li>
+            <li style="margin:4px 0">③ <b>累计装机</b> = 锚定 2021末 11,600（披露）+ 逐年累加；推算 2025末 ≈ 30,910，与披露 30,900 吻合。</li>
+            <li style="margin:4px 0">④ <b>交叉校验</b>：推算 2022末 ≈ 16,990 vs 披露 22Q3 15,500；2024末 ≈ 26,950 vs 24Q3 26,070，量级均合理。</li>
+            <li style="margin:4px 0">⑤ <b>置信度</b>：隐含 ASP 为跨期均值，受产品结构变化影响，单年有偏差。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>风险提示</h4>
+      <ul>
+        <li><b>产品结构对 ASP 影响</b>：组合向无创倾斜，隐含 ASP 跨期均值存在变数，装机推算置信度下降</li>
+        <li><b>私有化不确定性</b>：CEO 要约（¥109.8）已于 09-15 按条款到期失效、未达成协议；Steel 竞争要约（¥113.6）已于 10-30 截止、未见延期公告；特别委员会已于 2026-11-11 停止活动，私有化博弈暂告段落，股价波动风险下降</li>
+        <li style="color:var(--ink3);font-size:12.5px"><b>治理风险</b> 与 <b>诉讼风险</b> 详见「法务线」详情</li>
+      </ul>
+    </div>
+    <p style="font-size:11.5px;color:var(--ink3);line-height:1.65;margin:8px 2px 0">⚠ <b>诚实边界：</b>分产品精确装机量属商业机密、公开不可得，不臆造「约 X 台」；无代理指标支撑的一律标「数据不足，无法判断」；本板块不含任何未经公开来源证实的精确装机量数据。</p>
+    </div>
+<!-- 财务线 -->
+    <div class="line panel" id="fin" role="tabpanel" aria-labelledby="tab-fin">
+      <div class="panel-grid">
+        <div>
+          <div class="col-title" style="color:var(--fin)">基本盘</div>
+          <div class="card">
+            <h4>财务健康度</h4>
+            <ul>
+              <li><b>现金储备充足</b>：现金及等价物、有价证券、短期存款合计 <b>$5.127亿</b>（2026-09-30）</li>
+              <li><b>净现金约 ¥28.6亿</b>：总现金 $5.127亿（¥34.8亿）− 总负债 $9,120万（¥6.2亿，沿用 Q2 口径）<span class="mini-badge infer">推算</span></li>
+              <li><b>低负债、强现金流</b>：机构评价其「高毛利、强自由现金流转化、几乎无负债」</li>
+              <li><b>低估值</b>：市盈率（P/E）约 12 倍，低于行业水平</li>
+            </ul>
+            <div class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326003831/exhibit_99-1.htm" target="_blank" rel="noopener">Q2 2026 财报 6-K</a>（现金 $501.1M、总负债 $91.2M，2026-06-30）。净现金为「现金类资产 − 总负债」推算；P/E 为第三方行情口径（约 12×）。</div>
+          </div>
+          <div class="card">
+            <h4>营收结构与利润率趋势<span class="ib-badge confirm">确证</span></h4>
+            <ul>
+              <li><b>营收结构</b>：资本设备 <b>¥19.6亿（78%）</b> + 耗材与服务 <b>¥5.5亿（22%）</b>（2025）</li>
+              <li><b>利润率下探</b>：GAAP 毛利率 80% → 75%（-5pp）；营业利润率 24% → 13%（-11pp）（2025 → Q2 2026）</li>
+              <li><b>结构性原因</b>：产品组合向无创倾斜 + 竞争加剧，是 Steel 质疑「业绩向私有化估值靠拢」的核心依据</li>
+            </ul>
+            <div class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326000377/0001178913-26-000377-index.htm" target="_blank" rel="noopener">Form 20-F（FY2025，营收结构 78%/22%）</a> / <a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326003831/exhibit_99-1.htm" target="_blank" rel="noopener">Q2 2026 财报 6-K</a>。2025 为全年口径，Q2 2026 为季度口径，均为 GAAP。</div>
+          </div>
+          <div class="card">
+            <h4>资本运作</h4>
+            <ul>
+              <li><b>长期回购计划</b>：已累计回购 <b>638 万股</b>、合计 <b>$8,780万</b>（约 ¥6.0亿）</li>
+              <li><b>未来配置方向</b>：公司表态可能考虑分红或并购</li>
+            </ul>
+            <div class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326003831/exhibit_99-1.htm" target="_blank" rel="noopener">Q2 2026 财报 6-K</a>（截至 2026-08-05 披露的回购完成口径）。</div>
+          </div>
+          <div class="card">
+            <h4>管理层（2026-05 调整）</h4>
+            <ul>
+              <li>董事会主席：<b>Dr. Shlomo Nass</b>（2026-05-19 生效）</li>
+              <li>CFO：<b>Moshik Itzkovich</b>（2026-05-19 生效）；原 CFO Yair Malca 转任顾问</li>
+              <li>CEO Moshe Mizrahy / CTO Michael Kreindel 仍由联合创始人担任</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>监控要点</h4>
+            <ul>
+              <li><b>短期</b>：Q3 已披露（11-11），营收 $92.1M 持平、Non-GAAP EPS $0.37 超预期；关注 Q4 能否延续稳定、毛利率（Q3 GAAP 78%）能否企稳</li>
+              <li><b>核心</b>：特别委员会已于 2026-11-11 停止活动（Q3 财报披露），两要约（CEO $16.20 已失效 / Steel $16.75 已截止）均出局，私有化博弈暂告段落；关注明年初 Q4/全年电话会是否重启战略讨论</li>
+              <li><b>信号</b>：回购计划执行进度、净现金（¥28.6亿，Q3）消耗方向；Morpheus8 Max 上市爬坡</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="col-title" style="color:var(--fin)">新进展</div>
+          <div class="card">
+            <h4><span class="prio p1">最高</span>Q2 2026 财报（8/5 已披露）</h4>
+            <div class="table-title">盈利指标</div>
+            <div class="table-scroll"><table class="fintab">
+              <thead><tr><th>指标</th><th>Q2 2026</th><th>Q2 2025</th><th>同比</th></tr></thead>
+              <tbody>
+                <tr><td>营收（GAAP）</td><td>¥6.5亿</td><td>¥6.5亿</td><td class="flat">持平</td></tr>
+                <tr><td>毛利率（GAAP）</td><td>75%</td><td>80%</td><td class="down">-5pp</td></tr>
+                <tr><td>营业利润率（GAAP）</td><td>13%</td><td>24%</td><td class="down">-11pp</td></tr>
+                <tr><td>净利润（GAAP）</td><td>¥1.2亿</td><td>¥1.8亿</td><td class="down">-36%</td></tr>
+                <tr><td>Non-GAAP EPS</td><td>¥2.37</td><td>¥3.19</td><td class="down">-26%</td></tr>
+              </tbody>
+            </table></div>
+            <div class="table-title">收入拆分</div>
+            <div class="table-scroll"><table class="fintab">
+              <thead><tr><th>收入类别</th><th>Q2'26</th><th>占比</th><th>同比</th></tr></thead>
+              <tbody>
+                <tr><td>美国资本设备</td><td>¥2.9亿</td><td>45%</td><td class="up">+6%</td></tr>
+                <tr><td>国际资本设备</td><td>¥2.0亿</td><td>32%</td><td class="down">-14%</td></tr>
+                <tr><td>资本设备合计</td><td>¥5.0亿</td><td>77%</td><td class="down">-3%</td></tr>
+                <tr><td>耗材与服务</td><td>¥1.5亿</td><td>23%</td><td class="up">+13%</td></tr>
+              </tbody>
+            </table></div>
+            <ul style="margin-top:10px">
+              <li>经营现金流 <b>¥1.4亿</b>（低于去年同期 ¥1.6亿，但高于 GAAP 净利）</li>
+              <li>现金及等价物 ¥26.9亿；期末库存 ¥4.9亿（较 2025 年末 ¥5.0亿 下降）</li>
+            </ul>
+            <p style="margin-top:8px;font-size:12.5px;color:var(--ink3)">注：红涨绿跌（A股惯例）。毛利率与利润率显著下探，是大股东担忧「业绩向 CEO 私有化估值靠拢」的核心证据。</p>
+            <div class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326003831/exhibit_99-1.htm" target="_blank" rel="noopener">SEC Form 6-K / Exhibit 99.1</a>（2026-08-05）</div>
+          </div>
+          <div class="card">
+            <h4><span class="prio p2">高</span>2026 全年指引</h4>
+            <ul>
+              <li>营收 <b>¥24.8–25.4亿</b>（$365–375M）；Non-GAAP 毛利率 <b>74–76%</b></li>
+              <li>Non-GAAP 营业利润 <b>¥4.6–5.0亿</b>（$68–73M）；Non-GAAP EPS <b>¥8.75–9.09</b>（$1.29–1.34）</li>
+            </ul>
+            <div class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326003831/exhibit_99-1.htm" target="_blank" rel="noopener">Q2 2026 财报 6-K</a>（2026-08-05，公司指引口径，Non-GAAP，可能更新）。</div>
+          </div>
+          <div class="card">
+            <h4><span class="prio p1">最高</span>私有化估值博弈</h4>
+            <ul>
+              <li><b>最新状态（2026-11-11）</b>：特别委员会已完成工作并停止活动（Q3 财报披露）；CEO 要约 09-15 失效、Steel 要约 10-30 截止均已出局，<b>私有化博弈暂告段落</b>，治理不确定性下降</li>
+              <li>CEO 集团要约 <b>¥109.8/股</b> → 整体约 <b>¥69.8亿</b>（M.N. Business Strategy 发起；<b>2026-09-15 按条款到期失效</b>，公司 6-K 确认未达成协议）</li>
+              <li>Steel 现金要约 <b>¥113.6/股</b> → 整体约 <b>¥73.2亿</b>（2026-07-09，高出 CEO 约 ¥2.2亿，溢价 20%）</li>
+              <li>历史：Steel 曾于 2026-01-28 报 <b>¥122.0/股</b>（收购 51%、约 ¥76.6亿），02-23 被否决</li>
+              <li>争议焦点：CEO 用 <b>¥4.4亿 调整后 EBITDA</b> 估值，低于公司 <b>¥4.6–5.0亿</b> 的营业利润指引</li>
+            </ul>
+            <p style="margin-top:10px;font-size:13.5px">估值口径：两者差异源于<b>股数口径</b>（¥113.6 → ¥73.2亿按稀释股数约 64.5M；Reuters 按另一口径约 ¥65.3亿）。市盈率（trailing）约 <b>12.3 倍</b>（EPS ¥8.34）；净现金约 ¥28.6亿（Q3），EV ≈ 市值 − 净现金，可据此测算要约价对应的 EV/EBITDA 倍数。</p>
+            <div class="src">来源：CEO 要约 <a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326003314/exhibit_99-1.htm" target="_blank" rel="noopener">SEC 6-K（2026-06-24，$16.20/股）</a> · Steel 要约 <a href="https://finance.yahoo.com/markets/stocks/articles/steel-partners-offers-acquire-inmode-123500218.html" target="_blank" rel="noopener">Steel 公开信（BusinessWire，$16.75/股）</a> / PharmaDeviceNews / MarketBeat</div>
+          </div>
+          <div class="card">
+            <h4><span class="prio p2">高</span>股东投票与投资者沟通</h4>
+            <ul>
+              <li><b>AGM 已于 2026-07-30 举行</b>：股东批准重选 Dr. Hadar Ron 为 Class I 董事（Steel 呼吁反对，未果）、审计师及 RSU 授予</li>
+              <li>公司以「评估战略提案」为由<b>暂停 Q2 财报电话会/网络直播</b>，7-13 的初步公告仅披露营收、未给利润率数据，遭 Steel 批评</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4><span class="prio p3">常规</span>分析师评级动态（08-17）</h4>
+            <ul>
+              <li><b>Canaccord Genuity</b> 分析师 Caitlin Roberts 于 <b>2026-08-17</b> 重申 <b>Hold</b> 评级，目标价 <b>¥101.7</b></li>
+              <li>卖方一致预期为 Hold，一致目标价 <b>¥108.5</b>——均低于 CEO 财团 <b>¥109.8</b> 与 Steel <b>¥113.6</b> 两个私有化要约价</li>
+            </ul>
+            <div class="src">来源：<a href="https://blog.tipranks.com/canaccord-genuity-reaffirms-their-hold-rating-on-inmode-inmd-blurbs-news-2" target="_blank" rel="noopener">TipRanks</a>（2026-08-17）</div>
+          </div>
+          <div class="card">
+            <h4><span class="prio p1">最高</span>Q3 2026 财报（11-11 已披露）：营收持平、净利下滑、特别委员会停止活动</h4>
+            <div class="table-title">盈利指标</div>
+            <div class="table-scroll"><table class="fintab">
+              <thead><tr><th>指标</th><th>Q3 2026</th><th>Q3 2025</th><th>同比</th></tr></thead>
+              <tbody>
+                <tr><td>营收（GAAP）</td><td>¥6.2亿</td><td>¥6.3亿</td><td class="flat">-1.1%</td></tr>
+                <tr><td>毛利率（GAAP）</td><td>78%</td><td>78%</td><td class="flat">持平</td></tr>
+                <tr><td>营业利润率（GAAP）</td><td>19%</td><td>22%</td><td class="down">-3pp</td></tr>
+                <tr><td>净利润（GAAP）</td><td>¥1.3亿</td><td>¥1.5亿</td><td class="down">-14%</td></tr>
+                <tr><td>Non-GAAP EPS</td><td>¥2.51</td><td>¥2.58</td><td class="down">-3%</td></tr>
+              </tbody>
+            </table></div>
+            <div class="table-title">要点</div>
+            <ul style="margin-top:10px">
+              <li>GAAP 营收 <b>$92.1M</b>（约 ¥6.2亿），同比 -1.1%，基本持平；耗材与服务 $19.3M（-3% YoY）</li>
+              <li>资本设备收入 <b>$72.8M（79%）</b>：美国 $42.7M（-5.6% YoY）、国际 $30.1M（+7.1% YoY）；亚洲收入再创季度纪录</li>
+              <li>Non-GAAP EPS <b>$0.37</b> 超约 $0.32–0.33 一致预期，终结此前连续两季不及预期；股价当日 +3.47%</li>
+              <li>现金头寸 <b>$512.7M</b>（2026-09-30）；Morpheus8 Max 初步上市成功</li>
+              <li><b>特别委员会已完成工作并停止活动</b>；公司将恢复投资者关系活动，并计划明年初发布 Q4/全年业绩时举办电话会</li>
+              <li>重申 FY2026 指引：营收 $365–375M、Non-GAAP 毛利率 74–76%、Non-GAAP 营业利润 $68–73M、Non-GAAP EPS $1.29–1.34</li>
+            </ul>
+            <div class="src">来源：<a href="https://www.prnewswire.com/news-releases/inmode-reports-third-quarter-2026-financial-results-quarterly-gaap-revenues-of-92-1-million-reaffirms-full-year-2026-financial-outlook-302935662.html" target="_blank" rel="noopener">PR Newswire（InMode 官方新闻稿）</a> / <a href="https://www.securities.io/inmode-profit-falls-as-higher-expenses-offset-stable-revenue/" target="_blank" rel="noopener">Securities.io</a>（2026-11-11）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 法务线 -->
+    <div class="line panel" id="law" role="tabpanel" aria-labelledby="tab-law">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><span class="line-flag alert">⚠ 核心预警</span></div>
+      <div class="panel-grid">
+        <div>
+          <div class="col-title" style="color:var(--law)">基本盘</div>
+          <div class="card">
+            <h4>治理结构</h4>
+            <ul>
+              <li>设有<b>特别委员会</b>（3 名独立董事组成）负责评估战略/收购提案</li>
+              <li>设有<b>独立交易委员会</b>（2026 年初曾评估各方收购提案）</li>
+              <li>董事会：2026-05 新任主席 Dr. Shlomo Nass</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>股权结构<span class="ib-badge confirm">确证</span></h4>
+            <ul>
+              <li>CEO Moshe Mizrahy 直接持股约 <b>7%</b>；CTO Michael Kreindel 为联合创始人</li>
+              <li>大股东 <b>Steel Partners</b>（执行主席 Warren Lichtenstein）截至 2026-01 持股约 <b>1.3%</b></li>
+              <li>收购财团 = CEO + 核心制造商（Medimor 所有者 Jeffrey Royer）+ 核心分销商（英国 Wigmore Medical），存在多重利益冲突</li>
+            </ul>
+            <div class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326000377/0001178913-26-000377-index.htm" target="_blank" rel="noopener">Form 20-F（FY2025，Item 7 主要股东）</a>；CEO 直接持股约 6.8%（Simply Wall St 据 13F/20-F 推算）。</div>
+          </div>
+          <div class="card">
+            <h4>专利与技术壁垒</h4>
+            <ul>
+              <li>10+ 项美国 FDA 批准的创新技术</li>
+              <li>核心壁垒：RFAL 微创/无创射频、A.C.E 智能温控、HVP 纳秒级高压脉冲波</li>
+              <li>子公司 Invasix Inc. 负责部分微针产品（如 Morpheus8）</li>
+            </ul>
+            <div class="src">来源：InMode 官网 / Form 20-F（FY2025）；专利诉讼详见「注册证 / 专利 / 临床」板块</div>
+          </div>
+          <div class="card">
+            <h4>监控要点</h4>
+            <ul>
+              <li><b>短期</b>：ITC 337-TA-1515 初裁与 Serendia 诉讼答辩</li>
+              <li><b>中期</b>：海法法院裁决后是否上诉</li>
+              <li><b>信号</b>：SEC 是否对内幕交易指控启动问询</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="col-title" style="color:var(--law)">新进展</div>
+          <div class="card">
+            <h4><span class="prio p1">最高</span>特别委员会致股东信：重申独立评估收购与战略替代方案</h4>
+            <p>2026-10-26，董事会特别委员会经 SEC Form 6-K 披露致股东信（CFO Moshik Itzkovich 签署）：在 CEO 财团（含 Meir Shamir）要约失效后，董事会保留特别委员会以保连续性与效率；委员会将继续独立评估收购提案及战略替代方案（含潜在资本返还），当前流程中<b>无任何一方签署 NDA</b>。</p>
+            <ul>
+              <li>强调有限信息披露不代表不作为，未来更新将仅按披露规则在必要时发布；评估无预定结果，委员会可拒绝任何提案</li>
+              <li>直接回应 Steel 10-19 公开信施加的谈判压力：公司侧首次以股东信形式系统阐述审查流程的独立性与保密纪律</li>
+              <li>关注：10-30 Steel 要约截止前是否出现签署 NDA / 实质谈判，或委员会进一步披露</li>
+            </ul>
+            <div class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326004830/zk2636253.htm" target="_blank" rel="noopener">SEC Form 6-K（2026-10-26，Exhibit 99.1 致股东信）</a>；Business Wire / TipRanks / StockTitan 报道（2026-10-26）</div>
+          </div>
+          <div class="card">
+              <h4><span class="prio p2">较高</span>CEO Mizrahy 提交 13D/A 第 6 号修订：持股 7.90%，确认要约到期未延长</h4>
+              <p>2026-10-21，CEO Moshe Mizrahy 经 SEC 提交 <b>Schedule 13D/A 第 6 号修订</b>，更新其受益所有权披露：持有 <b>4,299,226 股</b>普通股（占 <b>7.90%</b>），并载明 M.N. Business Strategy 要约于 2026-09-15 23:59（纽约时间）届满且<b>未进一步延长</b>。</p>
+              <ul>
+                <li>该修订是对 09-15 CEO 要约到期失效的正式受益所有权更新（事件日 09-15，申报日 10-21）；CEO 单独拥有全部投票权与处置权，无共享</li>
+                <li>与 Steel 10-30 截止的全现金要约并行：为「CEO 要约出局 + Steel 唯一在手」格局的正式持股侧确认</li>
+                <li>关注：10-30 前 CEO 是否调整持股、是否出现新一轮买方或协议</li>
+              </ul>
+              <div class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1742692/" target="_blank" rel="noopener">SEC EDGAR Schedule 13D/A Amendment No. 6（2026-10-21）</a> / 证券之星 / WhaleWisdom（2026-10-21 报道）</div>
+            </div>
+          <div class="card">
+            <h4><span class="prio p1">最高</span>Steel Partners 设定 $16.75 要约 10-30 截止日</h4>
+            <p>2026-10-19，Steel Partners 发布公开信，将其 <b>$16.75/股</b> 全现金要约的截止日定为 <b>2026-10-30</b>；CEO Mizrahy 财团要约 09-15 失效后，Steel 现为<b>唯一在手的收购要约</b>。</p>
+            <ul>
+              <li>公开信指责董事会拒绝善意接洽、以撤销对董事个人的诉讼作为尽职调查前提，称此举违反受托义务；并表示若无实质接洽将于截止日后采取进一步法律行动</li>
+              <li>公司尚未公开回应；此前特别委员会评估仍在进行，Q3 业绩（11-11 披露）前并购不确定性持续</li>
+              <li>关注：10-30 截止日前双方是否进入实质谈判、是否延期、是否触发新诉讼</li>
+            </ul>
+            <div class="src">来源：Business Wire / Yahoo Finance（2026-10-19，公开信全文）；相关方主张，未经司法机关或监管机构最终认定</div>
+          </div>
+          <div class="card">
+            <h4><span class="prio p1">最高</span>M.N. 要约到期失效，未达成任何协议</h4>
+            <p>2026-09-15，M.N. Business Strategy Ltd.（CEO Mizrahy 联合财团）于 2026-06-17 提交的 <b>$16.20/股</b> 非约束性收购要约<b>按其条款到期失效</b>；公司于 09-16 经 SEC Form 6-K 披露「未与 M.N. 就该提案或任何其他交易达成任何协议」。</p>
+            <ul>
+              <li>要约存续期间特别委员会未宣布任何评估结论；Steel Partners 竞争性要约（$16.75/股）亦无公开进展</li>
+              <li>消息公布当日（09-16）股价收跌 1.95% 至 $14.58，成交量放大至 958,188 股（约为前日 1.6 倍）</li>
+              <li>关注：特别委员会是否就此结案、Steel 后续动作、是否出现新一轮要约</li>
+            </ul>
+            <div class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326004524/zk2636120.htm" target="_blank" rel="noopener">SEC Form 6-K（2026-09-16，CFO Moshik Itzkovich 签署）</a> / Seeking Alpha / TipRanks（2026-09-17 检索）</div>
+          </div>
+          <div class="card">
+            <h4><span class="prio p1">最高</span>控制权与治理争议</h4>
+            <p>大股东 <b>Steel Partners Holdings L.P.</b> 已连发两封公开信（2026-06-30、07-16），公开指责公司存在「长期且严重的治理失职」，质疑 CEO Mizrahy 利用控制权操纵业绩预期以配合低价私有化要约。</p>
+            <ul>
+              <li>质疑 CEO 通过发布悲观指引、取消投资者沟通「打压市场预期」为低价要约铺路</li>
+              <li>质疑特别委员会「独立性」瑕疵：部分独立董事与 CEO 有业务往来</li>
+              <li>指出收购财团由 CEO + 核心制造商（Medimor 所有者 Jeffrey Royer）+ 核心分销商（英国 Wigmore Medical）组成，存在多重利益冲突</li>
+              <li>Steel 执行主席 Warren Lichtenstein，截至 2026-01 持股约 1.3%；CEO 直接持股约 7%</li>
+              <li>Steel 6 项诉求含：聘请独立投行、组建真正独立特别委员会、叫停集团购股、CEO 回避决策</li>
+            </ul>
+            <div class="src">来源：新浪财经 / itsbaba（2026-06~07）</div>
+          </div>
+          <div class="card">
+            <h4><span class="prio p1">最高</span>诉讼与法院申请（海法法院已驳回）</h4>
+            <p>2026-07-10，<b>SP Strategic Holdings LLC</b>（Steel Partners 关联方）向以色列海法地区法院提交紧急申请，寻求临时救济，挑战董事会独立性及收购审查流程。</p>
+            <ul>
+              <li><b>2026-08-10 法院作出裁决</b>：驳回 SP Strategic 的临时禁令请求（全部），支持公司及董事；并判令申请人承担公司及董事为准备回应所产生的一定费用</li>
+              <li>公司于 <b>2026-08-11</b> 通过 SEC Form 6-K 披露上述结果（CFO Moshik Itzkovich 签署）</li>
+              <li>关注后续是否上诉或发起新诉讼</li>
+            </ul>
+            <div class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326004040/zk2635934.htm" target="_blank" rel="noopener">SEC Form 6-K</a>（2026-08-11）/ StockTitan</div>
+          </div>
+          <div class="card">
+            <h4><span class="prio p2">高</span>专利侵权诉讼 + ITC 337 立案</h4>
+            <p>2026-06-22，<b>Serendia LLC</b> 向美国加州中区联邦地区法院起诉 InMode 及其子公司 Invasix，指控其微针设备（<b>Morpheus8</b> 等）侵犯 4 项美国专利，要求陪审团审判。</p>
+            <ul>
+              <li>案号：<b>2:26-cv-06791</b>（C.D. Cal.）；原告律师 Kevin C. Wheeler（Latham &amp; Watkins）</li>
+              <li><b>美国 ITC 已于 2026-07-22 正式立案调查</b>（调查号 <b>337-TA-1515</b>）：寻求有限排除令（禁进口）+ 停止令——威胁大于地区法院诉讼</li>
+              <li><b>被诉方范围扩展</b>：除 InMode Ltd.、Invasix Inc. 外，<b>BTL Industries 系列公司（8 家实体）</b>被共同列为被诉方</li>
+              <li>ITC 立案本身「未对案件实质作出任何认定」；InMode 尚未答辩，拟否认侵权、主张专利无效、全力抗辩，未计提相关负债</li>
+              <li><b>2026-09-22 进展</b>：加州中区法院（Judge John F. Walter）批准 Invasix Inc. 不反对的暂停动议（motion to stay），地区法院诉讼整体暂停、案卷行政关闭，待 ITC 337-TA-1515 最终处置；此为程序性中止、非实体裁决，不影响专利有效性认定（相关方主张，未经法院最终实体认定；源 PACERMonitor 案卷 2:26-cv-06791）</li>
+            </ul>
+            <div class="src">来源：<a href="https://www.usitc.gov/keywords/usitc" target="_blank" rel="noopener">USITC 新闻稿 26-108（2026-07-22）</a> / <a href="https://courtlistener.com/docket/73517449/1/serendia-llc-v-inmode-ltd" target="_blank" rel="noopener">CourtListener 案卷</a> / SEC Form 6-K（2026-06-25）</div>
+          </div>
+          <div class="card">
+            <h4><span class="prio p2">高</span>信息披露与监管风险</h4>
+            <ul>
+              <li>Steel 指控 CEO 及关联方<b>未按证券法披露重大所有权信息</b></li>
+              <li>CEO 在 2026-02-24 至 03-10 敏感窗口内购入约 80 万股，<b>涉嫌内幕交易</b>（Steel 主张）</li>
+              <li>Steel 公开信已<b>抄送美国 SEC</b>；需监控 SEC/纳斯达克是否下发问询函或启动调查</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  
+<section class="block" id="certs">
+    <div class="sec-head"><h2>注册证 / 专利 / 临床</h2><span class="desc">优先级：注册证 ＞ 专利 ＞ 临床文献 · 确证 vs 推断严格区分</span></div>
+
+    <!-- 模块1 注册证（紧凑表格 · 点击行展开详情） -->
+    <div class="cp-card">
+      <div class="cp-sec-title"><span><span class="cp-mod-tag">1</span>注册证情况（中国 NMPA + 美国 FDA）</span><span class="cp-hint" id="cpRegHint"></span></div>
+      <div class="cp-table-wrap"><table class="cp-table cp-compact" id="cpRegTable">
+        <thead><tr><th style="width:40%">产品</th><th style="width:11%">地区</th><th style="width:27%">证号</th><th style="width:12%">状态</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <div class="cp-note" id="cpRegNote"></div>
+    </div>
+
+    <!-- 模块2 专利 -->
+    <div class="cp-card">
+      <div class="cp-sec-title"><span><span class="cp-mod-tag">2</span>专利争议</span><span class="cp-hint" id="cpPatentHint"></span></div>
+      <div id="cpPatentBox"></div>
+    </div>
+
+    <!-- 模块3 临床（紧凑表格 · 点击行展开详情） -->
+    <div class="cp-card">
+      <div class="cp-sec-title"><span><span class="cp-mod-tag">3</span>临床研究 ClinicalTrials.gov</span><span class="cp-hint" id="cpClinicalHint"></span></div>
+      <div class="cp-table-wrap"><table class="cp-table cp-compact" id="cpClinicalTable">
+        <thead><tr><th style="width:16%">NCT 编号</th><th style="width:60%">研究</th><th style="width:14%">申办方</th><th style="width:10%">状态</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <div class="cp-note" id="cpClinicalNote"></div>
+    </div>
+
+    <div class="src">数据来源：NMPA 注册证数据库、FDA 510(k) 数据库、SEC 6-K、CourtListener、ClinicalTrials.gov。确证 vs 推断严格区分；侵权指控为相关方主张，未经司法机关或监管机构最终认定。本板块仅供情报监控，不构成投资或法律建议。</div>
+  </section>
+
+<section class="block" id="personnel">
+    <div class="sec-head"><h2>人员监控</h2><span class="desc">员工规模 / 分部门 / 研发 / 高管流动 / 招聘活跃度（SEC EDGAR 真实数据）</span></div>
+
+    <!-- 人员监控摘要（已并入本框架，作为速览入口） -->
+    <div class="hr-summary">
+      <div class="hs-head">
+        <span class="hs-icon">HR</span>
+        <span class="hs-title">人员监控 · 人员规模与流动</span>
+        <span class="hs-badge">SEC EDGAR 真实数据</span>
+      </div>
+      <div class="hs-body">
+        <div class="hs-total"><span class="hs-num" id="hsNum">—</span><span class="hs-lbl" id="hsLbl">加载中</span></div>
+        <div class="hs-series" id="hsSeries"></div>
+        <div class="hs-status" id="hsStatus"></div>
+      </div>
+      <div class="hs-note" id="hsNote">人员规模 / 高管变动 / 招聘活跃度（SEC EDGAR 真实数据）</div>
+    </div>
+
+    <!-- 模块1 人员信息（快照） -->
+    <div class="pf-card">
+      <div class="pf-sec-title"><span><span class="pf-mod-tag">1</span>人员信息（快照）</span><span class="pf-hint" id="pfSnapDate"></span></div>
+      <div class="pf-snap-total"><span class="pf-num" id="pfSnapTotal">—</span><span class="pf-lbl">全球员工总数</span></div>
+      <div class="pf-dept-bars" id="pfSnapDepts"></div>
+      <div class="pf-chart-note" id="pfSnapNote"></div>
+    </div>
+
+    <!-- 模块2 人员年度走势 -->
+    <div class="pf-card">
+      <div class="pf-sec-title"><span><span class="pf-mod-tag">2</span>人员年度走势</span><span class="pf-hint">2019–2025 · 20-F 确证</span></div>
+      <div class="pf-grid2">
+        <div>
+          <div class="pf-chart-box" id="pfChartTotal"></div>
+          <div class="pf-chart-meta"><b>员工总数</b> · <span class="pf-src">来源：SEC 20-F 各年（FY2019–FY2025）</span> · <span class="pf-algo">算法：确证</span>（公司直接披露，无推算）</div>
+        </div>
+        <div>
+          <div class="pf-chart-box" id="pfChartDept"></div>
+          <div class="pf-chart-meta"><b>分部门堆叠</b> · <span class="pf-src">来源：SEC 20-F 各年分部门披露</span> · <span class="pf-algo">算法：确证</span> · <span class="pf-chk">校验：每年 5 部门加总 = 员工总数 ✓</span></div>
+        </div>
+      </div>
+      <div class="pf-src-links" id="pfM2src"></div>
+    </div>
+
+    <!-- 模块3 研发人员及年度走势 -->
+    <div class="pf-card">
+      <div class="pf-sec-title"><span><span class="pf-mod-tag">3</span>研发人员及年度走势</span><span class="pf-hint">2019–2025</span></div>
+      <div class="pf-grid2">
+        <div>
+          <div class="pf-chart-box" id="pfChartRd"></div>
+          <div class="pf-chart-meta"><b>研发人数</b>：<span class="pf-src">SEC 20-F 部门口径</span>（<span class="pf-algo">确证</span>）<br><b>研发占比%</b>：<span class="pf-algo">算法 = 研发人数 ÷ 员工总数 × 100%</span>（<span class="pf-algo">推导</span>，分子分母均确证）</div>
+        </div>
+        <div>
+          <div class="pf-chart-box" id="pfChartRdExp"></div>
+          <div class="pf-chart-meta"><b>研发费用 $M</b> · <span class="pf-src">来源：SEC 20-F 损益表「Research and development expenses」</span> · <span class="pf-algo">算法：确证</span>（直接披露）</div>
+        </div>
+      </div>
+      <div class="pf-chart-note" id="pfRdNote" style="margin-top:10px"></div>
+      <div class="pf-src-links" id="pfM3src"></div>
+    </div>
+
+    <!-- 整体结论 -->
+    <div class="pf-card pf-conclusion">
+      <h3>整体结论</h3>
+      <div class="pf-concl-item"><span class="pf-no">1</span><span class="pf-txt"><b>销售驱动型扩张</b>：员工总数 7 年增长 2.6 倍（251→660），销售团队是绝对主体（FY2025 达 440 人 / 66.7%）。</span></div>
+      <div class="pf-concl-item"><span class="pf-no">2</span><span class="pf-txt"><b>研发强度偏低且停滞</b>：研发部门人数 17→39（部门口径，+2.3 倍），但占比长期在 <span class="pf-hi">5.5%–7.0% 窄幅波动</span>；研发费用 2023 年后卡死 $13M，与员工扩张（FY2025 +10%）明显脱节。</span></div>
+      <div class="pf-concl-item"><span class="pf-no">3</span><span class="pf-txt"><b>核心差异</b>：销售 vs 研发 ≈ <span class="pf-hi">11:1</span>（440:39，部门口径），技术壁垒高度依赖 40 人上下的核心研发团队（研发章节披露 42 人），存在单点依赖风险。</span></div>
+      <div class="pf-concl-item"><span class="pf-no">4</span><span class="pf-txt"><b>治理波动大于业务扩张</b>：FY2025–FY2026 主席、CFO 相继更替，叠加私有化博弈，管理层稳定性弱于营收盘。</span></div>
+    </div>
+
+    <!-- 经营投入盘（人效指标） -->
+    <div class="pf-card" id="pfEffCard">
+      <div class="pf-sec-title"><span><span class="pf-mod-tag">投入</span>经营投入盘（研发/销售费用 · 人员估算 · 人均产值）</span><span class="pf-hint">2025 · 20-F + 电话会</span></div>
+      <div class="pf-eff-grid" id="pfEffGrid"></div>
+      <div class="pf-src-links" id="pfEffSrc"></div>
+    </div>
+
+    <!-- 模块4 人员流动动态 -->
+    <div class="pf-card">
+      <div class="pf-sec-title"><span><span class="pf-mod-tag">4</span>人员流动动态（高管变动）</span><span class="pf-hint" id="pfCountHint"></span></div>
+      <div class="pf-filters" id="pfFilterBox"></div>
+      <div class="pf-tl" id="pfTlBox"></div>
+      <div class="pf-empty" id="pfEmptyBox" style="display:none">当前筛选条件下无事件</div>
+    </div>
+
+    <!-- 模块5 招聘活跃度（多平台聚合） -->
+    <div class="pf-card">
+      <div class="pf-sec-title"><span><span class="pf-mod-tag">5</span>招聘活跃度（多平台聚合）</span><span class="pf-hint" id="pfJobsDate"></span></div>
+      <div class="pf-jobs-kpis" id="pfJobsKpis"></div>
+      <div class="pf-grid2" style="margin-top:12px">
+        <div><div class="pf-chart-box" id="pfChartJobs" style="height:240px"></div><div class="pf-chart-meta"><b>招聘岗位历史序列</b> · <span class="pf-src">来源：Revelio Labs</span> · <span class="pf-algo">算法：确证</span>（2022 为反推）</div></div>
+        <div>
+          <div class="pf-jobs-rd" id="pfJobsRd"></div>
+          <div class="pf-chart-meta"><b>研发/工程岗监控</b> · <span class="pf-algo">核心信号：从 0 → 非 0 即研发扩张</span></div>
+        </div>
+      </div>
+      <div class="pf-jobs-flow" id="pfJobsFlow"></div>
+      <div class="pf-jobs-cross" id="pfJobsCross"></div>
+      <div class="pf-src-links" id="pfJobsSrc"></div>
+    </div>
+
+    <div class="src">数据来源：SEC EDGAR（20-F / 6-K / 8-K）· 确证 vs 推导严格区分。本板块仅供情报监控与信息整理，不构成任何投资或人事建议。</div>
+  </section>
+
+<section class="block" id="timeline">
+    <div class="sec-head"><h2>事件回顾（时间线）</h2><span class="desc" id="tlDesc">最近 5 件大事，点下方展开全部</span></div>
+    <div class="card">
+      <div class="timeline" id="tlContainer">
+        <div class="tl-item hot" data-date="2026-11-11"><div class="d">2026-11-11</div><div class="t">Q3 2026 财报发布：营收 $92.1M 持平、净利下滑，特别委员会停止活动</div><div class="x">GAAP 营收 $92.1M（约 ¥6.2亿，同比 -1.1%），Non-GAAP EPS $0.37 超约 $0.32–0.33 一致预期、终结连续两季不及预期；资本设备 $72.8M（79%），美国 -5.6% 被国际 +7.1% 抵消，亚洲收入再创季度纪录；现金 $512.7M（09-30）；Morpheus8 Max 初步上市成功；重申 FY2026 指引 $365–375M。特别委员会已完成工作并停止活动，公司将恢复投资者关系活动、明年初举办 Q4/全年电话会（来源：PR Newswire / Securities.io，2026-11-11）</div></div>
+        <div class="tl-item hot" data-date="2026-10-26"><div class="d">2026-10-26</div><div class="t">特别委员会发致股东信：重申独立评估收购提案与战略替代方案</div><div class="x">董事会特别委员会经 Form 6-K 披露致股东信（CFO Moshik Itzkovich 签署）：CEO 财团（含 Meir Shamir）要约失效后，董事会保留特别委员会以保连续性与效率；继续评估收购提案及战略替代方案（含潜在资本返还），当前流程中无任何一方签署 NDA；强调有限信息披露不代表不作为、未来仅按披露规则必要时更新（来源：SEC Form 6-K，2026-10-26，Exhibit 99.1 致股东信；Business Wire / TipRanks / StockTitan 报道）</div></div>
+        <div class="tl-item hot" data-date="2026-10-21"><div class="d">2026-10-21</div><div class="t">CEO Mizrahy 提交 Schedule 13D/A 第 6 号修订：持股 7.90%，确认要约到期未延长</div><div class="x">SEC 文件披露其持有 4,299,226 股普通股（占 7.90%），并载明 M.N. Business Strategy 要约于 2026-09-15 23:59（纽约时间）届满且未进一步延长；属对既有 CEO 要约失效的正式受益所有权更新（来源：SEC EDGAR Schedule 13D/A Amendment No. 6，2026-10-21；证券之星 / WhaleWisdom 同步报道）</div></div>
+        <div class="tl-item" data-date="2026-10-13"><div class="d">2026-10-13</div><div class="t">发布 Q3 2026 初步业绩与财报日期：11-11 披露，不办电话会</div><div class="x">初步 Q3 营收 $91.8M-$92.0M（未经审计）；重申 FY2026 指引 $365M-$375M；因特别委员会仍在评估战略提案，Q3 业绩发布不举办电话会/网络直播、不安排投资者会议；财报披露日较此前 TipRanks 标注的 10-28 延后至 11-11（PR Newswire 官方新闻稿）</div></div>
+        <div class="tl-item hot" data-date="2026-10-19"><div class="d">2026-10-19</div><div class="t">Steel Partners 发公开信，将其 $16.75/股全现金要约截止日定为 10-30</div><div class="x">CEO 要约 09-15 失效后，Steel 现为唯一在手的收购要约；公开信指责董事会拒绝善意接洽、以撤销对董事个人的诉讼作为尽职调查前提，称此举违反受托义务，并表示若缺乏实质接洽将于 10-30 后采取进一步法律行动。公司尚未公开回应（相关方主张，未经司法机关或监管机构最终认定；来源：Business Wire / Yahoo Finance 2026-10-19）</div></div>
+        <div class="tl-item hot" data-date="2026-09-22"><div class="d">2026-09-22</div><div class="t">加州中区法院中止 Serendia 专利案，待 ITC 337-TA-1515 终裁</div><div class="x">法官 Walter 批准 Invasix 不反对的暂停动议，地区法院诉讼整体暂停、案卷行政关闭，直至 ITC 调查最终处置；非实体裁决，不影响专利有效性（PACERMonitor 案卷 09-22 中止令）</div></div>
+        <div class="tl-item hot" data-date="2026-09-16"><div class="d">2026-09-15 / 09-16</div><div class="t">M.N. Business Strategy 要约到期失效；公司 6-K 确认未达成协议</div><div class="x">$16.20/股要约按条款于 09-15 到期，公司披露未与 M.N. 达成任何交易；当日股价跌 1.95% 至 $14.58</div></div>
+        <div class="tl-item" data-date="2026-09-09"><div class="d">2026-09-09</div><div class="t">发布 Morpheus8 Cool：RF 微针舒适度升级，搭载新 Morpheus8MAX 平台</div><div class="x">Cool Comfort Technology 智能管理热分布 + 大面积冷却尖端；Guided/Manual 双模式；官方 PR Newswire 新闻稿</div></div>
+        <div class="tl-item" data-date="2026-08-23"><div class="d">2026-08-23</div><div class="t">中国昆明双新品首发：钻石超塑 XL + LUMECCA 钻石露美光</div><div class="x">华美美莱获西南/昆明首发机构；INMODE 授「LUMECCA 全国首个临床培训基地」</div></div>
+        <div class="tl-item hot" data-date="2026-08-11"><div class="d">2026-08-10 / 08-11</div><div class="t">海法法院驳回临时禁令申请；公司 6-K 披露</div><div class="x">SP Strategic（Steel 关联方）请求被全部驳回，法院判其承担公司部分抗辩费用</div></div>
+        <div class="tl-item" data-date="2026-08-05"><div class="d">2026-08-05</div><div class="t">Q2 2026 财报发布：营收 ¥6.5亿 持平、利润率显著下探</div><div class="x">回购累计 638 万股 / ¥6.0亿；维持全年指引</div></div>
+        <div class="tl-item" data-date="2026-07-30"><div class="d">2026-07-20 / 07-30</div><div class="t">特别委员会更新（强调受托责任）；AGM 召开</div><div class="x">AGM 通过 Hadar Ron 重选、审计师与 RSU；Steel 反对未果</div></div>
+        <div class="tl-item hot" data-date="2026-07-22"><div class="d">2026-07-22</div><div class="t">美国 ITC 正式立案调查 Serendia 337 申诉（337-TA-1515）</div><div class="x">InMode / Invasix 与 BTL 系列公司被共同列为被诉方</div></div>
+        <div class="tl-item hot" data-date="2026-07-16"><div class="d">2026-07-16</div><div class="t">Steel Partners 第二封公开信</div><div class="x">「长期且严重的治理失职」；质疑业绩被操纵以配合 CEO 低价要约</div></div>
+        <div class="tl-item hot" data-date="2026-07-13"><div class="d">2026-07-13</div><div class="t">公司发布 Q2 初步营收（¥6.5亿），取消电话会</div><div class="x">初步数据，最终以 8/5 财报 ¥6.5亿 为准；Steel 批评只给营收不给利润率</div></div>
+        <div class="tl-item hot" data-date="2026-07-10"><div class="d">2026-07-09 / 07-10</div><div class="t">Steel 提价至 ¥113.6/股现金要约；SP Strategic 向海法法院提紧急申请</div><div class="x">报价高出 CEO 约 ¥2.2亿；法院申请挑战董事会独立性</div></div>
+        <div class="tl-item hot" data-date="2026-06-30"><div class="d">2026-06-30</div><div class="t">Steel Partners 第一封公开信（抄送 SEC）</div><div class="x">指控治理失职、利益冲突，列 6 项诉求</div></div>
+        <div class="tl-item" data-date="2026-06-22"><div class="d">2026-06-22</div><div class="t">Serendia LLC 起诉专利侵权（Morpheus8 微针设备）</div><div class="x">加州中区联邦法院案号 2:26-cv-06791，并同步向 ITC 申诉</div></div>
+        <div class="tl-item hot" data-date="2026-06-17"><div class="d">2026-06-17</div><div class="t">董事会收到 M.N. Business Strategy ¥109.8/股要约</div><div class="x">CEO 联合财团发起，成立独立董事特别委员会评估</div></div>
+        <div class="tl-item" data-date="2026-05-19"><div class="d">2026-05-19</div><div class="t">管理层调整：Dr. Shlomo Nass 任主席、Moshik Itzkovich 任 CFO</div><div class="x">原 CFO Yair Malca 转任顾问</div></div>
+        <div class="tl-item hot" data-date="2026-03-10"><div class="d">2026-02-24 ~ 03-10</div><div class="t">CEO Mizrahy 敏感窗口内购入约 80 万股</div><div class="x">Steel 指控其涉嫌利用重大非公开信息交易</div></div>
+        <div class="tl-item hot" data-date="2026-02-23"><div class="d">2026-02-23</div><div class="t">独立交易委员会否决全部收购提案</div><div class="x">认定所有提案「不充分、不符合公司与股东利益」</div></div>
+        <div class="tl-item hot" data-date="2026-01-28"><div class="d">2026-01-28</div><div class="t">Steel Partners 提出 ¥122.0/股 收购 51% 股权</div><div class="x">较未受影响价 ¥94.6 溢价 29%</div></div>
+        <div class="tl-more" id="tlMore"></div>
+      </div>
+      <button class="tl-toggle" id="tlToggle" aria-expanded="false">展开全部</button>
+      <div class="src">来源：SEC Form 6-K、Steel Partners 公开信（BusinessWire）、Reuters、USITC 新闻稿、CourtListener 等；各事件详细出处见下方三线详解对应卡片。</div>
+    </div>
+  </section>
+
+  
+<section class="block">
+    <div class="sec-head"><h2>竞争启示与策略建议</h2><span class="desc">基于公开事实的策略研判，非投资建议</span></div>
+    <div class="panel-grid">
+      <div class="card" style="border-color:#c3e7e0">
+        <h4 style="color:var(--fin)">机会（可切入窗口）</h4>
+        <ul>
+          <li>治理动荡期，其客户可能寻求替代供应商</li>
+          <li>无创产品线快速增长、但单台耗材 ARPU 仍低，可针对性推出竞品</li>
+          <li>资本设备收入连续下滑，公司或收缩市场投入，是抢占份额的时机</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:#f4c8c3">
+        <h4 style="color:var(--law)">威胁（需警惕）</h4>
+        <ul>
+          <li>铒激光若获 FDA 批准，将补齐其激光产品线、形成完整解决方案</li>
+          <li>钻石超塑 XL 主打脂肪抗衰，可能冲击现有身体塑形市场</li>
+          <li>中国市场激活广州子公司，需关注其本土化策略</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--brand)">行动建议</h4>
+      <ul>
+        <li>加速无创产品注册，抢占窗口期</li>
+        <li>加强耗材绑定，提升客户粘性</li>
+        <li>关注 InMode 客户流失信号，定向营销</li>
+        <li>评估其治理风险对客户信心的影响，主动接触其客户</li>
+      </ul>
+      <div class="src">注：本板块为基于公开事实的策略研判，属分析推断，非事实陈述，不构成投资建议。</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="src"><b>数据来源：</b><a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326000377/0001178913-26-000377-index.htm" target="_blank" rel="noopener">Form 20-F（FY2025）</a>、<a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326003831/exhibit_99-1.htm" target="_blank" rel="noopener">Q2 2026 财报 6-K</a>、<a href="https://www.sec.gov/Archives/edgar/data/1742692/000117891326003314/exhibit_99-1.htm" target="_blank" rel="noopener">CEO 要约 6-K</a>、Steel Partners 公开信（BusinessWire）、Reuters、PharmaDeviceNews、USITC、CourtListener、TipRanks、Yahoo Finance 等公开资料。各指标具体出处见对应数字下方标注。</div>
+    <div style="margin-top:8px">本页面仅供情报监控与信息整理之用，不构成任何投资、法律建议。所有「指控 / 嫌疑 / 质疑」均为相关方主张，未经司法机关或监管机构最终认定。数据截止 2026-11-11。监控框架与周度更新说明见配套维护文档。</div>
+  </footer>
+
+</div>
+</main>
+
+<script src="assets/vendor/echarts.min.js"></script>
+<script>
+  /* 全局 HTML 转义工具：动态拼接 innerHTML 前转义，防外部抓取数据注入（XSS） */
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function safeUrl(u){ if(!u) return ''; u=String(u).trim(); return /^https?:\/\//i.test(u) ? u.replace(/"/g,'&quot;') : '#'; }
+</script>
+<script>
+  /* 人员监控摘要：从 personnel_data.js 读取真实数据填充 #personnel 框架内的速览卡片 */
+  (function renderHrSummary(){
+    function el(id){ return document.getElementById(id); }
+    if(!window.PERSONNEL_DATA || !el('hsNum')) return;
+    var snap = window.PERSONNEL_DATA.snapshot;
+    var meta = window.PERSONNEL_DATA.meta;
+    if(!snap){ return; }
+    el('hsNum').textContent = (snap.total || 0).toLocaleString();
+    el('hsLbl').textContent = '全球员工总数（截至 ' + (snap.as_of||'') + '）';
+    var seriesHtml = (snap.departments || []).map(function(d){
+      return '<span><b>' + d.count + '</b> ' + d.name + '</span>';
+    }).join('');
+    el('hsSeries').innerHTML = seriesHtml || '<span>—</span>';
+    var rd = (snap.departments || []).filter(function(d){ return d.name === '研发'; })[0];
+    var rdTxt = rd ? ('研发 ' + rd.count + ' 人 / ' + rd.pct + '%') : '研发占比 —';
+    el('hsStatus').innerHTML = rdTxt + ' · <b style="color:#d4537e">高管变动 ' + (window.PERSONNEL_DATA.events||[]).length + ' 条</b>';
+    el('hsNote').textContent = (meta.source || '') + ' · 生成 ' + (meta.generated||'').slice(0,16);
+  })();
+</script>
+<script>
+  (function(){
+    /* 刷新后固定回到顶部，避免跳转到 hash 锚点或恢复旧滚动位置 */
+    if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+    if (location.hash) { history.replaceState(null, '', location.pathname + location.search); }
+    window.scrollTo(0, 0);
+
+    var tabs=document.querySelectorAll('.tab');
+    var panels=document.querySelectorAll('.line.panel');
+    function activate(id){
+      tabs.forEach(function(t){
+        var on = t.getAttribute('data-panel')===id;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      panels.forEach(function(p){p.classList.toggle('active', p.id===id);});
+      /* 切回业务线时，图表容器从 display:none 变回可见，需重新 resize 避免变形 */
+      if (id === 'biz') {
+        setTimeout(function(){
+          if (window.initInstalledCharts) { window.initInstalledCharts(); }
+          if (window._installedCharts) { window._installedCharts.forEach(function(c){ c.resize(); }); }
+        }, 80);
+      }
+    }
+    tabs.forEach(function(tab){
+      tab.setAttribute('tabindex','0');
+      tab.addEventListener('click',function(){
+        var pid = tab.getAttribute('data-panel');
+        activate(pid);
+        if (pid === 'biz' && window.initInstalledCharts) { setTimeout(window.initInstalledCharts, 100); }
+      });
+      tab.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); activate(tab.getAttribute('data-panel')); }
+        else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+          e.preventDefault();
+          var idx = Array.prototype.indexOf.call(tabs, tab);
+          var dir = e.key==='ArrowRight' ? 1 : -1;
+          var next = tabs[(idx + dir + tabs.length) % tabs.length];
+          next.focus();
+          activate(next.getAttribute('data-panel'));
+        }
+      });
+    });
+    /* 只对带 data-target 的卡片绑定跳转（明星产品卡无 data-target，不响应点击） */
+    document.querySelectorAll('.snap-card[data-target]').forEach(function(card){
+      card.setAttribute('tabindex','0');
+      card.addEventListener('click',function(){
+        var target = card.getAttribute('data-target');
+        activate(target);
+        document.getElementById('monitor').scrollIntoView({behavior:'smooth'});
+        if (target === 'biz' && window.initInstalledCharts) { setTimeout(window.initInstalledCharts, 100); }
+      });
+      card.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); activate(card.getAttribute('data-target')); document.getElementById('monitor').scrollIntoView({behavior:'smooth'}); }
+      });
+    });
+
+    /* 时间线：按日期降序排序 + 前 5 条显示其余折叠 + 近期 NEW 标 */
+    var tlContainer=document.getElementById('tlContainer');
+    var tlMore=document.getElementById('tlMore');
+    var tlToggle=document.getElementById('tlToggle');
+    if(tlContainer && tlMore){
+      var tlItems=Array.prototype.slice.call(tlContainer.querySelectorAll('.tl-item[data-date]'));
+      tlItems.sort(function(a,b){ return (b.getAttribute('data-date')||'').localeCompare(a.getAttribute('data-date')||''); });
+      tlItems.forEach(function(item, idx){
+        if(idx>=5){ tlMore.appendChild(item); }
+        else { tlContainer.insertBefore(item, tlMore); }
+      });
+      // cutoff 动态：以最新事件日期往前 14 天为界，新增事件无需手动改
+      var latestDate = tlItems[0] ? (tlItems[0].getAttribute('data-date')||'') : '';
+      var cutoff = latestDate;
+      if(latestDate){
+        var cd = new Date(latestDate + 'T00:00:00');
+        if(!isNaN(cd.getTime())){ cd.setDate(cd.getDate()-14); cutoff = cd.toISOString().slice(0,10); }
+      }
+      tlItems.forEach(function(item){
+        if((item.getAttribute('data-date')||'')>=cutoff){
+          var d=item.querySelector('.d');
+          if(d){ var badge=document.createElement('span'); badge.className='tl-new'; badge.textContent='NEW'; d.appendChild(badge); }
+        }
+      });
+      var total=tlItems.length;
+      var newCount=tlItems.filter(function(it){ return (it.getAttribute('data-date')||'')>=cutoff; }).length;
+      var tlDesc=document.getElementById('tlDesc');
+      if(tlDesc){ tlDesc.textContent = newCount>0 ? ('近 2 周新增 '+newCount+' 条（标 NEW），点下方展开全部') : '最近 5 件大事，点下方展开全部'; }
+      if(tlToggle){
+        tlToggle.setAttribute('aria-expanded','false');
+        tlToggle.textContent='展开全部 '+total+' 条';
+        tlToggle.addEventListener('click',function(){
+          var open=document.body.classList.toggle('tl-open');
+          tlToggle.textContent=open?'收起':'展开全部 '+total+' 条';
+          tlToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+    }
+
+    /* 导航栏：汉堡菜单 */
+    var navToggle=document.querySelector('.nav-toggle');
+    var navLinksBox=document.getElementById('navLinks');
+    navToggle.addEventListener('click',function(){
+      var open=navLinksBox.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    navLinksBox.addEventListener('click',function(e){
+      if(e.target.tagName==='A'){navLinksBox.classList.remove('open'); navToggle.setAttribute('aria-expanded','false');}
+    });
+
+    /* 导航栏：滚动高亮 + 平滑定位 */
+    var navLinks=navLinksBox.querySelectorAll('a');
+    var anchors=['overview','products','global','monitor','certs','personnel','timeline'];
+    var navSections=anchors.map(function(id){return document.getElementById(id)});
+    function spy(){
+      var pos=window.scrollY+66;
+      var cur='overview';
+      navSections.forEach(function(s,i){if(s && pos>=s.offsetTop){cur=anchors[i]}});
+      navLinks.forEach(function(a){
+        a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+      });
+    }
+    var spyTicking=false;
+    window.addEventListener('scroll',function(){
+      if(spyTicking) return;
+      spyTicking=true;
+      window.requestAnimationFrame(function(){ spy(); spyTicking=false; });
+    },{passive:true});
+    navLinks.forEach(function(a){
+      a.addEventListener('click',function(e){
+        var id=a.getAttribute('href').slice(1);
+        var el=document.getElementById(id);
+        if(el){
+          e.preventDefault();
+          window.scrollTo({top:el.offsetTop-56,behavior:'smooth'});
+        }
+      });
+    });
+    spy();
+  })();
+</script>
+<script>
+/* ===== ECharts 图表初始化（浅色主题 · 真实数据） ===== */
+(function(){
+  if (typeof echarts === 'undefined') {
+    document.querySelectorAll('.echart').forEach(function(el){
+      el.innerHTML = '<p style="color:#6b7280;text-align:center;padding:44px 0;font-size:13px">图表库加载失败（ECharts 需联网加载），请检查网络后刷新。</p>';
+    });
+    return;
+  }
+
+  var YEARS = ['2021','2022','2023','2024','2025','2026E'];
+  var cap = [21.6, 26.7, 27.9, 21.4, 19.6, 19.0];   // 资本设备收入 亿元（2026E 推算）
+  var con = [2.6, 4.1, 5.4, 5.4, 5.5, 6.1];         // 耗材收入 亿元（2026E 推算）
+  var tot = [24.2, 30.8, 33.4, 26.8, 25.1, 25.1];   // 总营收 亿元（2026E = 指引中值）
+  var ibase = [11600, 16990, 22630, 26950, 30900, 34747]; // 累计装机 台（2026E 推算）
+  var ratio = [10.7, 13.2, 16.2, 20.1, 22.0, 24.2];       // 耗材占比 %（2026E 推算）
+
+  // 技术路线收入构成（亿元 = 占比 × 总营收，确证）
+  var techYears = ['2021','2022','2023','2024','2025'];
+  var techMI = [17.5, 25.0, 27.7, 23.3, 19.6];   // 微创 72/81/83/87/78%
+  var techNI = [1.9, 2.8, 3.0, 2.1, 5.0];        // 无创 8/9/9/8/20%
+  var techHF = [4.8, 3.1, 2.7, 1.3, 0.5];         // 免手持 20/10/8/5/2%
+
+  // 浅色主题样式（powerbi-light 风格：白画布 / 细网格 / 明亮分类色 / 紧凑图例 / 强调数据）
+  var FONT = '-apple-system,"Segoe UI","Microsoft YaHei",sans-serif';
+  var axisColor = '#5b6573';        // 轴刻度标签
+  var axisNameColor = '#8a94a6';    // 轴名（弱化，信息在图例/注释中）
+  var axisLine = '#e2e6ee';         // 轴线
+  var axisTick = { show:false };    // 隐藏刻度短线，画面更干净
+  var splitLine = 'rgba(150,160,180,0.16)';  // 网格线（细、淡、虚线）
+  var tooltipStyle = {
+    backgroundColor: 'rgba(255,255,255,0.98)',
+    borderColor: '#dde3ec',
+    borderWidth: 1,
+    textStyle: { color: '#17202e', fontFamily: FONT, fontSize: 12 },
+    extraCssText: 'box-shadow:0 10px 28px rgba(16,24,40,.12);border-radius:10px;padding:10px 14px;'
+  };
+  var axisPtr = { type:'line', lineStyle:{ color:'#9aa6b8', width:1, type:'dashed' } };   // 十字虚线指针
+  var shadowPtr = { type:'shadow', shadowStyle:{ color:'rgba(31,79,216,0.06)' } };          // 柱状图阴影指针
+  var legendBase = { icon:'roundRect', itemWidth:12, itemHeight:7, itemGap:14, top:0, right:0,
+    textStyle:{ color:'#4a5568', fontSize:11, fontFamily:FONT } };
+  var gridBase = { left:46, right:18, top:36, bottom:30 };
+  // 柱顶/线端标签统一白底防重叠
+  function mkLabel(c, fs){
+    return { show:true, fontSize:fs||11, fontWeight:600, color:c,
+      backgroundColor:'rgba(255,255,255,0.88)', padding:[2,5], borderRadius:3 };
+  }
+  // 面积渐变（上实下虚）
+  function hexA(hex, a){
+    var r=parseInt(hex.slice(1,3),16), g=parseInt(hex.slice(3,5),16), b=parseInt(hex.slice(5,7),16);
+    return 'rgba('+r+','+g+','+b+','+a+')';
+  }
+
+  // ---- 图2：技术路线收入构成（堆叠面积） ----
+  var charts = [];
+  function initInstalledCharts() {
+  if (window._installedChartsInited) return;
+  window._installedChartsInited = true;
+  var c3 = echarts.init(document.getElementById('c3'), null, {renderer:'svg', devicePixelRatio: window.devicePixelRatio || 2});
+  c3.setOption({
+    tooltip: { trigger:'axis', axisPointer:axisPtr, backgroundColor:tooltipStyle.backgroundColor, borderColor:tooltipStyle.borderColor, borderWidth:1, textStyle:tooltipStyle.textStyle, extraCssText:tooltipStyle.extraCssText,
+      formatter: function(p){ var h=p[0].axisValue+'<br/>', sum=0; p.forEach(function(x){ h+=x.marker+x.seriesName+': ¥'+x.value+'亿<br/>'; sum+=x.value; }); return h+'<b>合计: ¥'+sum.toFixed(1)+'亿</b>'; } },
+    legend: Object.assign({}, legendBase, { data:['微创','无创','免手持'] }),
+    grid: Object.assign({}, gridBase),
+    xAxis: { type:'category', boundaryGap:false, data:techYears, axisLabel:{color:axisColor, fontSize:11}, axisLine:{lineStyle:{color:axisLine}}, axisTick:axisTick },
+    yAxis: { type:'value', name:'收入（亿元）', nameTextStyle:{color:axisNameColor, fontSize:11}, axisLabel:{color:axisColor, fontSize:11}, axisTick:axisTick, splitLine:{lineStyle:{color:splitLine, type:'dashed'}} },
+    series: [
+      { name:'微创', type:'line', stack:'t', smooth:true, symbol:'circle', symbolSize:5,
+        lineStyle:{width:2,color:'#0b7bd4'}, itemStyle:{color:'#0b7bd4'},
+        areaStyle:{color:hexA('#0b7bd4',0.34)}, data:techMI },
+      { name:'无创', type:'line', stack:'t', smooth:true, symbol:'circle', symbolSize:5,
+        lineStyle:{width:2,color:'#0d9488'}, itemStyle:{color:'#0d9488'},
+        label: Object.assign({}, mkLabel('#0d9488',10), { position:'top', formatter:function(p){ return p.dataIndex===4 ? '¥'+p.value.toFixed(1)+'亿' : ''; } }),
+        areaStyle:{color:hexA('#0d9488',0.34)}, data:techNI },
+      { name:'免手持', type:'line', stack:'t', smooth:true, symbol:'circle', symbolSize:5,
+        lineStyle:{width:2,color:'#c2570b'}, itemStyle:{color:'#c2570b'},
+        areaStyle:{color:hexA('#c2570b',0.34)}, data:techHF }
+    ]
+  });
+
+  // ---- 图3：资本设备收入 + 累计装机量（双轴） ----
+  var c4 = echarts.init(document.getElementById('c4'), null, {renderer:'svg', devicePixelRatio: window.devicePixelRatio || 2});
+  c4.setOption({
+    tooltip: { trigger:'axis', axisPointer:shadowPtr, backgroundColor:tooltipStyle.backgroundColor, borderColor:tooltipStyle.borderColor, borderWidth:1, textStyle:tooltipStyle.textStyle, extraCssText:tooltipStyle.extraCssText },
+    legend: Object.assign({}, legendBase, { data:['资本设备收入','累计装机量'] }),
+    grid: Object.assign({}, gridBase, { right:46 }),
+    xAxis: { type:'category', data:YEARS, axisLabel:{color:axisColor, fontSize:11}, axisLine:{lineStyle:{color:axisLine}}, axisTick:axisTick },
+    yAxis: [
+      { type:'value', name:'收入（亿元）', nameTextStyle:{color:axisNameColor, fontSize:11}, axisLabel:{color:axisColor, fontSize:11}, axisTick:axisTick, splitLine:{lineStyle:{color:splitLine, type:'dashed'}} },
+      { type:'value', name:'装机（万台）', nameTextStyle:{color:axisNameColor, fontSize:11}, axisLabel:{color:axisColor, fontSize:11, formatter:function(v){return (v/10000).toFixed(1)+'万';}}, axisTick:axisTick, splitLine:{show:false} }
+    ],
+    series: [
+      { name:'资本设备收入', type:'bar', barWidth:'46%',
+        itemStyle:{ color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#3b82f6'},{offset:1,color:'#1f4fd8'}]), borderRadius:[5,5,0,0] },
+        label: Object.assign({}, mkLabel('#1f4fd8',10), { position:'top', formatter:function(p){ return Math.round(p.value); } }),
+        data: cap.map(function(v,i){ return { value:v, itemStyle:{ opacity: i===5 ? 0.42 : 1 } }; }) },
+      { name:'累计装机量', type:'line', yAxisIndex:1, smooth:true, symbol:'circle', symbolSize:6,
+        lineStyle:{color:'#c2570b', width:2.5}, itemStyle:{color:'#c2570b'},
+        label: Object.assign({}, mkLabel('#c2570b',10), { position:'top', formatter:function(p){ return p.dataIndex===4 ? (p.value/10000).toFixed(2)+'万' : ''; } }),
+        areaStyle:{color:hexA('#c2570b',0.07)},
+        data: [11600,16990,22630,26950,30900,null] },
+      { name:'累计装机量(预测)', type:'line', yAxisIndex:1, smooth:true, symbol:'circle', symbolSize:6,
+        lineStyle:{color:'#c2570b', width:2.5, type:'dashed', opacity:0.65}, itemStyle:{color:'#c2570b', opacity:0.65},
+        label: Object.assign({}, mkLabel('#c2570b',10), { position:'top', formatter:function(p){ return p.dataIndex===5 ? (p.value/10000).toFixed(2)+'万' : ''; } }),
+        data: [null,null,null,null,30900,34747] }
+    ]
+  });
+
+  // ---- 图4：年度趋势汇总（堆叠柱 + 总营收 + 耗材占比） ----
+  var c5 = echarts.init(document.getElementById('c5'), null, {renderer:'svg', devicePixelRatio: window.devicePixelRatio || 2});
+  c5.setOption({
+    tooltip: { trigger:'axis', axisPointer:shadowPtr, backgroundColor:tooltipStyle.backgroundColor, borderColor:tooltipStyle.borderColor, borderWidth:1, textStyle:tooltipStyle.textStyle, extraCssText:tooltipStyle.extraCssText },
+    legend: Object.assign({}, legendBase, { data:['资本设备','耗材','总营收','耗材占比'] }),
+    grid: Object.assign({}, gridBase, { right:46 }),
+    xAxis: { type:'category', data:YEARS, axisLabel:{color:axisColor, fontSize:11}, axisLine:{lineStyle:{color:axisLine}}, axisTick:axisTick },
+    yAxis: [
+      { type:'value', name:'收入（亿元）', nameTextStyle:{color:axisNameColor, fontSize:11}, axisLabel:{color:axisColor, fontSize:11}, axisTick:axisTick, splitLine:{lineStyle:{color:splitLine, type:'dashed'}} },
+      { type:'value', name:'耗材占比（%）', nameTextStyle:{color:axisNameColor, fontSize:11}, axisLabel:{color:axisColor, fontSize:11, formatter:'{value}%'}, axisTick:axisTick, splitLine:{show:false} }
+    ],
+    series: [
+      { name:'资本设备', type:'bar', stack:'a', barWidth:'42%', barGap:'25%',
+        itemStyle:{ color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#3b82f6'},{offset:1,color:'#1f4fd8'}]), borderRadius:[5,5,0,0] },
+        data: cap.map(function(v,i){ return { value:v, itemStyle:{ opacity: i===5 ? 0.42 : 1 } }; }) },
+      { name:'耗材', type:'bar', stack:'a',
+        itemStyle:{ color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#14b8a6'},{offset:1,color:'#0d9488'}]) },
+        data: con.map(function(v,i){ return { value:v, itemStyle:{ opacity: i===5 ? 0.42 : 1 } }; }) },
+      { name:'总营收', type:'line', smooth:true, symbol:'circle', symbolSize:6,
+        lineStyle:{color:'#f59e0b', width:2.5}, itemStyle:{color:'#f59e0b'},
+        label: Object.assign({}, mkLabel('#d97706',10), { position:'top', formatter:function(p){ return p.dataIndex===4 ? p.value+'亿' : ''; } }),
+        data: [24.2, 30.8, 33.4, 26.8, 25.1, null] },
+      { name:'总营收(预测)', type:'line', smooth:true, symbol:'circle', symbolSize:6,
+        lineStyle:{color:'#f59e0b', width:2.5, type:'dashed', opacity:0.65}, itemStyle:{color:'#f59e0b', opacity:0.65},
+        label: Object.assign({}, mkLabel('#d97706',10), { position:'top', formatter:function(p){ return p.dataIndex===5 ? p.value+'亿' : ''; } }),
+        data: [null,null,null,null,25.1,25.1] },
+      { name:'耗材占比', type:'line', yAxisIndex:1, smooth:true, symbol:'circle', symbolSize:6,
+        lineStyle:{color:'#7c3aed', width:2.5}, itemStyle:{color:'#7c3aed'},
+        label: Object.assign({}, mkLabel('#7c3aed',10), { position:'top', formatter:function(p){ return p.dataIndex===4 ? p.value+'%' : ''; } }),
+        data: [10.7,13.2,16.2,20.1,22.0,null] },
+      { name:'耗材占比(预测)', type:'line', yAxisIndex:1, smooth:true, symbol:'circle', symbolSize:6,
+        lineStyle:{color:'#7c3aed', width:2.5, type:'dashed', opacity:0.65}, itemStyle:{color:'#7c3aed', opacity:0.65},
+        label: Object.assign({}, mkLabel('#7c3aed',10), { position:'top', formatter:function(p){ return p.dataIndex===5 ? p.value+'%' : ''; } }),
+        data: [null,null,null,null,22.0,24.2] }
+    ]
+  });
+
+  // ---- 图5：年新增装机量（柱状 + 26E 预测虚线柱） ----
+  var c6 = echarts.init(document.getElementById('c6'), null, {renderer:'svg', devicePixelRatio: window.devicePixelRatio || 2});
+  c6.setOption({
+    tooltip: { trigger:'axis', axisPointer:shadowPtr, backgroundColor:tooltipStyle.backgroundColor, borderColor:tooltipStyle.borderColor, borderWidth:1, textStyle:tooltipStyle.textStyle, extraCssText:tooltipStyle.extraCssText,
+      formatter: function(p){ return p[0].axisValue+'<br/>'+p[0].marker+'年新增装机: <b>'+p[0].value.toLocaleString()+' 台</b>'+(p[0].dataIndex===5?'<span style="color:#c2570b">（2026E 推算）</span>':''); } },
+    grid: Object.assign({}, gridBase, { top:28, bottom:32 }),
+    xAxis: { type:'category', data:YEARS, axisLabel:{color:axisColor, fontSize:11}, axisLine:{lineStyle:{color:axisLine}}, axisTick:axisTick },
+    yAxis: { type:'value', name:'年新增装机（台）', nameTextStyle:{color:axisNameColor, fontSize:11}, axisLabel:{color:axisColor, fontSize:11, formatter:function(v){ return (v/1000)+'k'; }}, axisTick:axisTick, splitLine:{lineStyle:{color:splitLine, type:'dashed'}} },
+    series: [
+      { name:'年新增装机', type:'bar', barWidth:'50%',
+        label: Object.assign({}, mkLabel('#b45309',10), { position:'top', formatter:function(p){ return (p.value/1000).toFixed(1)+'k'; } }),
+        data: [
+          { value:4370, itemStyle:{ color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#fbbf24'},{offset:1,color:'#e8930c'}]), borderRadius:[5,5,0,0] } },
+          { value:5390, itemStyle:{ color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#fbbf24'},{offset:1,color:'#e8930c'}]), borderRadius:[5,5,0,0] } },
+          { value:5640, itemStyle:{ color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#fbbf24'},{offset:1,color:'#e8930c'}]), borderRadius:[5,5,0,0] } },
+          { value:4320, itemStyle:{ color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#fbbf24'},{offset:1,color:'#e8930c'}]), borderRadius:[5,5,0,0] } },
+          { value:3960, itemStyle:{ color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#fbbf24'},{offset:1,color:'#e8930c'}]), borderRadius:[5,5,0,0] } },
+          { value:3837, itemStyle:{ color:'#e8930c', opacity:0.22, borderRadius:[5,5,0,0], borderColor:'#c2570b', borderWidth:1.5, borderType:'dashed' } }
+        ] }
+    ]
+  });
+
+  // ---- 图6：单台装机耗材收入 ARPU（折线 + 26E 预测虚线） ----
+  var c7 = echarts.init(document.getElementById('c7'), null, {renderer:'svg', devicePixelRatio: window.devicePixelRatio || 2});
+  c7.setOption({
+    tooltip: { trigger:'axis', axisPointer:axisPtr, backgroundColor:tooltipStyle.backgroundColor, borderColor:tooltipStyle.borderColor, borderWidth:1, textStyle:tooltipStyle.textStyle, extraCssText:tooltipStyle.extraCssText,
+      formatter: function(p){ var h=p[0].axisValue+'<br/>'; p.forEach(function(x){ if(x.value!==null && x.value!==undefined){ h+=x.marker+'ARPU: <b>¥'+Number(x.value).toLocaleString()+'/台/年</b>'+(x.seriesName.indexOf('预测')>-1?'<span style="color:#c2570b">（2026E 推算）</span>':'')+'<br/>'; } }); return h; } },
+    grid: Object.assign({}, gridBase, { top:28, bottom:32 }),
+    xAxis: { type:'category', boundaryGap:false, data:['2022','2023','2024','2025','2026E'], axisLabel:{color:axisColor, fontSize:11}, axisLine:{lineStyle:{color:axisLine}}, axisTick:axisTick },
+    yAxis: { type:'value', name:'¥/台/年', nameTextStyle:{color:axisNameColor, fontSize:11}, min:0, axisLabel:{color:axisColor, fontSize:11, formatter:function(v){ return (v/1000)+'k'; }}, axisTick:axisTick, splitLine:{lineStyle:{color:splitLine, type:'dashed'}} },
+    series: [
+      { name:'ARPU', type:'line', smooth:true, symbol:'circle', symbolSize:6,
+        lineStyle:{color:'#10b981', width:2.5},
+        itemStyle:{color:'#10b981'},
+        label: Object.assign({}, mkLabel('#059669',10), { position:'top', formatter:function(p){ return p.value===null||p.value===undefined ? '' : Number(p.value).toLocaleString(); } }),
+        areaStyle:{color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(16,185,129,0.18)'},{offset:1,color:'rgba(16,185,129,0.02)'}])},
+        data: [28503,27344,21689,19079,null],
+        markLine:{ silent:true, symbol:['none','none'], lineStyle:{color:'#c2570b',type:'dashed',width:1.5}, label:{formatter:'预测 →',color:'#c2570b',fontSize:10,position:'end'}, data:[{xAxis:'2025'}] } },
+      { name:'ARPU(预测)', type:'line', smooth:true, symbol:'circle', symbolSize:6,
+        lineStyle:{color:'#c2570b', width:2.5, type:'dashed'},
+        itemStyle:{color:'#c2570b'},
+        label: Object.assign({}, mkLabel('#c2570b',10), { position:'top', formatter:function(p){ return p.dataIndex===4 ? Number(p.value).toLocaleString() : ''; } }),
+        data: [null,null,null,19079,18489] }
+    ]
+  });
+
+  charts = [c3,c4,c5,c6,c7];
+  window._installedCharts = charts;
+  window.addEventListener('resize', function(){ charts.forEach(function(c){ c.resize(); }); });
+  }
+  window.initInstalledCharts = initInstalledCharts;
+  /* 初始加载：业务线（biz）面板默认展开，立即渲染装机量图表，避免空白 */
+  if (document.querySelector('.tab.biz.active') && document.getElementById('biz')) {
+    initInstalledCharts();
+  }
+})();
+</script>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="产品图放大预览">
+  <span class="lb-close" role="button" tabindex="0" aria-label="关闭预览">✕</span>
+  <img id="lightboxImg" src="" alt="">
+</div>
+<script>
+(function(){
+  var lb=document.getElementById('lightbox');
+  var lbImg=document.getElementById('lightboxImg');
+  function closeLightbox(){ lb.classList.remove('show'); }
+  document.querySelectorAll('.prod-img').forEach(function(img){
+    img.addEventListener('click',function(){
+      lbImg.src=img.src; lbImg.alt=img.alt; lb.classList.add('show');
+    });
+  });
+  lb.addEventListener('click',function(e){
+    if(e.target===lb || e.target.classList.contains('lb-close')){ closeLightbox(); }
+  });
+  var lbClose=lb.querySelector('.lb-close');
+  if(lbClose){ lbClose.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); closeLightbox(); } }); }
+  window.addEventListener('keydown',function(e){
+    if(e.key==='Escape' && lb.classList.contains('show')){ closeLightbox(); }
+  });
+})();
+</script>
+<script>
+/* ===== 人员监控面板渲染（#personnel 内嵌 · IIFE 作用域隔离，不泄漏全局） ===== */
+(function(){
+  var EV_TYPES = {
+    join:     {label:'入职', color:'#1d9e75'},
+    leave:    {label:'离职', color:'#d85a30'},
+    promote:  {label:'晋升', color:'#378add'},
+    transfer: {label:'调岗', color:'#888780'}
+  };
+  var DEPT_COLORS = {
+    sales:'#378add', mfg:'#1d9e75', finance:'#ba7517', rd:'#d4537e', executive:'#888780'
+  };
+  var DEPT_NAMES = {
+    sales:'销售和市场', mfg:'制造/供应链', finance:'财务/IT/行政', rd:'研发', executive:'执行团队'
+  };
+
+  var P = window.PERSONNEL_DATA || null;
+  var events = [];
+  var STORE_KEY = 'pf_status_v1';
+  var filter = { type:'all', window:'all' };
+  var ST_LABEL = {auto:'自动入库', review:'待核实', confirmed:'已核实', rejected:'错误数据'};
+
+  function el(id){ return document.getElementById(id); }
+  function confLabel(c){ return c>=0.8?'高置信':(c>=0.6?'中置信':'低置信'); }
+
+  function mkChart(id, option){
+    var node = el(id);
+    if(!node) return;
+    if(window.echarts){
+      var chart = echarts.init(node, null, {devicePixelRatio: 2});
+      option.textStyle = Object.assign({fontFamily:'-apple-system,"Segoe UI","Microsoft YaHei",sans-serif'}, option.textStyle);
+      chart.setOption(option);
+      window.addEventListener('resize', function(){ chart.resize(); });
+    } else {
+      node.innerHTML = '<p style="color:#667080;text-align:center;padding:44px 0;font-size:13px">图表库加载失败（ECharts 需联网加载），请检查网络后刷新。</p>';
+    }
+  }
+
+  function renderSnapshot(){
+    var s = P.snapshot;
+    if(!s) return;
+    el('pfSnapDate').textContent = '截至 ' + s.as_of;
+    el('pfSnapTotal').textContent = (s.total||0).toLocaleString();
+    var box = el('pfSnapDepts');
+    var counts = (s.departments||[]).map(function(d){ return d.count; });
+    var max = Math.max.apply(null, counts.concat([1]));
+    box.innerHTML = (s.departments||[]).map(function(d,i){
+      var color = Object.values(DEPT_COLORS)[i % 5];
+      var w = Math.round(d.count / max * 100);
+      return '<div class="pf-db-row"><span class="pf-db-name">' + esc(d.name) + '</span><span class="pf-db-bar"><i style="width:' + w + '%;background:' + color + '"></i></span><span class="pf-db-num">' + esc(d.count) + '<em>' + esc(d.pct) + '%</em></span></div>';
+    }).join('');
+    var link = s.source_url ? '<a href="' + safeUrl(s.source_url) + '" target="_blank" rel="noopener">SEC 20-F ' + esc(s.as_of) + ' 原文 ↗</a>' : '';
+    el('pfSnapNote').innerHTML = esc(s.note || '') + ' · 溯源：' + (link || '无链接');
+  }
+
+  function renderSrcLinks(){
+    var ht = P.headcount_trend || [];
+    var links = ht.filter(function(r){ return r.source_url; }).map(function(r){
+      return '<a href="' + safeUrl(r.source_url) + '" target="_blank" rel="noopener">FY' + esc(r.year) + ' ↗</a>';
+    }).join('');
+    var html = links ? '<span class="pf-src-title">历年 20-F 原文溯源：</span>' + links : '';
+    var m2 = el('pfM2src'); if(m2) m2.innerHTML = html;
+    var m3 = el('pfM3src'); if(m3) m3.innerHTML = html;
+  }
+
+  function renderTrends(){
+    var ht = P.headcount_trend || [];
+    var years = ht.map(function(r){ return String(r.year); });
+    var totals = ht.map(function(r){ return r.total; });
+
+    mkChart('pfChartTotal', {
+      tooltip:{trigger:'axis', valueFormatter: function(v){ return v + ' 人'; }},
+      grid:{left:50,right:20,top:34,bottom:28},
+      xAxis:{type:'category',data:years},
+      yAxis:{type:'value',name:'人数',nameGap:8},
+      series:[{name:'员工总数',type:'bar',data:totals,itemStyle:{color:'#378add'},barMaxWidth:32,
+        label:{show:true,position:'top',fontSize:12,fontWeight:600}}]
+    });
+
+    var deptKeys = ['sales','mfg','finance','rd','executive'];
+    mkChart('pfChartDept', {
+      tooltip:{trigger:'axis', valueFormatter: function(v){ return v + ' 人'; }},
+      legend:{top:0,itemWidth:10,itemHeight:10,textStyle:{fontSize:11},type:'scroll'},
+      grid:{left:50,right:20,top:50,bottom:28},
+      xAxis:{type:'category',data:years},
+      yAxis:{type:'value',name:'人数',nameGap:8},
+      series: deptKeys.map(function(k){
+        return { name: DEPT_NAMES[k], type:'bar', stack:'total', barMaxWidth:36,
+          itemStyle:{color:DEPT_COLORS[k]},
+          data: ht.map(function(r){ return (r.departments && r.departments[k]) || 0; }) };
+      })
+    });
+
+    var rd = P.rd || {};
+    var rdYears = (rd.headcount_trend||[]).map(function(r){ return String(r.year); });
+    var rdCounts = (rd.headcount_trend||[]).map(function(r){ return r.count; });
+    var rdRatios = (rd.ratio_trend||[]).map(function(r){ return r.ratio; });
+    mkChart('pfChartRd', {
+      tooltip:{trigger:'axis', formatter: function(params){
+        var s = params[0].axisValue + '<br>';
+        params.forEach(function(p){
+          var unit = p.seriesName === '研发人数' ? ' 人' : '%';
+          s += p.marker + ' ' + p.seriesName + '：' + p.value + unit + '<br>';
+        });
+        return s;
+      }},
+      legend:{top:0,itemWidth:10,itemHeight:10,textStyle:{fontSize:11}},
+      grid:{left:44,right:44,top:48,bottom:28},
+      xAxis:{type:'category',data:rdYears},
+      yAxis:[{type:'value',name:'人数',nameGap:8},{type:'value',name:'占比%',min:0,max:12,nameGap:8}],
+      series:[
+        {name:'研发人数',type:'bar',data:rdCounts,itemStyle:{color:'#d4537e'},barMaxWidth:28,
+         label:{show:true,position:'top',fontSize:12,fontWeight:600}},
+        {name:'研发占比%',type:'line',yAxisIndex:1,data:rdRatios,itemStyle:{color:'#888780'},
+         lineStyle:{width:2}}
+      ]
+    });
+
+    var expYears = (rd.expense_trend||[]).map(function(r){ return String(r.year); });
+    var expVals = (rd.expense_trend||[]).map(function(r){ return r.expense; });
+    mkChart('pfChartRdExp', {
+      tooltip:{trigger:'axis', valueFormatter: function(v){ return '$' + v + 'M'; }},
+      grid:{left:50,right:20,top:34,bottom:28},
+      xAxis:{type:'category',data:expYears},
+      yAxis:{type:'value',name:'$M',nameGap:8},
+      series:[{name:'研发费用',type:'line',data:expVals,itemStyle:{color:'#1d9e75'},areaStyle:{opacity:0.15},
+        lineStyle:{width:2},label:{show:true,position:'top',fontSize:12,fontWeight:600}}]
+    });
+
+    var rdNoteEl = el('pfRdNote');
+    if(rdNoteEl && rd.note){ rdNoteEl.textContent = '说明：' + rd.note; }
+
+    renderSrcLinks();
+  }
+
+  function renderJobs(){
+    var J = window.JOBS_DATA;
+    if(!J) return;
+    var dateEl = el('pfJobsDate');
+    if(dateEl) dateEl.textContent = '截至 ' + J.current.as_of + ' · ' + J.sources.length + ' 个数据源';
+
+    var trend = J.job_postings_trend || [];
+    var latest = trend[trend.length - 1];
+    var prev = trend[trend.length - 2];
+    var delta = latest && prev ? (latest.count - prev.count) : 0;
+    var kpis = [
+      {lbl:'当前在招岗位', val: J.current.total, sub:'多平台聚合', hot:false},
+      {lbl:'岗位同比变化', val: (delta>0?'+':'')+delta, sub: prev?('较 '+prev.year+' 年'):'', hot:delta>0},
+      {lbl:'研发/工程岗', val: J.current.rd_jobs, sub:'当前在招', hot:true}
+    ];
+    var kpiBox = el('pfJobsKpis');
+    if(kpiBox) kpiBox.innerHTML = kpis.map(function(k){
+      return '<div class="pf-jkpi' + (k.hot?' pf-hot':'') + '"><div class="pf-lbl">' + k.lbl + '</div><div class="pf-val">' + k.val + '</div><div class="pf-sub">' + k.sub + '</div></div>';
+    }).join('');
+
+    var years = trend.map(function(r){ return String(r.year); });
+    var counts = trend.map(function(r){ return r.count; });
+    mkChart('pfChartJobs', {
+      tooltip:{trigger:'axis', valueFormatter: function(v){ return v + ' 个'; }},
+      grid:{left:50,right:20,top:34,bottom:28},
+      xAxis:{type:'category',data:years},
+      yAxis:{type:'value',name:'岗位数',nameGap:8},
+      series:[{name:'招聘岗位',type:'bar',data:counts,itemStyle:{color:'#ba7517'},barMaxWidth:36,
+        label:{show:true,position:'top',fontSize:13,fontWeight:600}}]
+    });
+
+    var rdBox = el('pfJobsRd');
+    if(rdBox) rdBox.innerHTML =
+      '<div class="pf-rd-num">' + J.current.rd_jobs + '</div>' +
+      '<div class="pf-rd-lbl">当前研发/工程岗在招数量<br>' + (J.current.rd_jobs_note || '') + '</div>';
+
+    var flowBox = el('pfJobsFlow');
+    if(flowBox){ flowBox.style.display = 'none'; }
+
+    var crossBox = el('pfJobsCross');
+    if(crossBox){ crossBox.style.display = 'none'; }
+
+    var srcBox = el('pfJobsSrc');
+    if(srcBox){
+      var links = (J.sources || []).map(function(s){
+        return '<a href="' + safeUrl(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + ' ↗</a>';
+      }).join('');
+      srcBox.innerHTML = '<span class="pf-src-title">招聘数据源：</span>' + links;
+    }
+  }
+
+  function renderEfficiency(){
+    var E = P.efficiency;
+    var effCard = el('pfEffCard');
+    if(!E){ if(effCard) effCard.style.display = 'none'; return; }
+    var gridBox = el('pfEffGrid');
+    if(gridBox){
+      var rd = E.rd_headcount || {}, s = E.sales || {}, pcr = E.per_capita_revenue || {}, re = E.rd_expense || {};
+      function gv(v, d){ return (v === undefined || v === null || v === '') ? (d === undefined ? '—' : d) : v; }
+      gridBox.innerHTML =
+        '<div class="pf-eff-hero"><div>' +
+          '<div class="pf-lbl">公司人均产值</div>' +
+          '<div class="pf-val">$' + gv(pcr.value_k) + 'K<span class="pf-unit">/人</span></div>' +
+          '<div class="pf-formula">' + gv(pcr.note) + '</div>' +
+        '</div></div>' +
+        '<div class="pf-eff-card">' +
+          '<h4>研发人员情况（两个口径）</h4>' +
+          '<div class="pf-eff-row"><span class="pf-k">确证（研发章节直接披露）</span><span class="pf-v">' + gv(rd.confirmed) + ' 人（' + gv(rd.confirmed_year) + '）</span></div>' +
+          '<div class="pf-eff-row"><span class="pf-k">口径对照（员工分布表）</span><span class="pf-v">' + gv(rd.alt_headcount) + ' 人</span></div>' +
+          '<div class="pf-eff-note">' + gv(rd.confirmed_note) + '；' + gv(rd.alt_note) + '</div>' +
+        '</div>' +
+        '<div class="pf-eff-card">' +
+          '<h4>研发费用及研发人员</h4>' +
+          '<div class="pf-eff-row"><span class="pf-k">研发费用</span><span class="pf-v">$' + gv(re.expense_m) + 'M（占营收 ' + gv(re.pct_revenue) + '%）</span></div>' +
+          '<div class="pf-eff-row"><span class="pf-k">研发人员（确证）</span><span class="pf-v">' + gv(rd.confirmed) + ' 人</span></div>' +
+        '</div>' +
+        '<div class="pf-eff-card">' +
+          '<h4>销售费用及销售人员（估算）</h4>' +
+          '<div class="pf-eff-row"><span class="pf-k">销售费用</span><span class="pf-v">$' + gv(s.expense_m) + 'M（占营收 ' + gv(s.pct_revenue) + '%）</span></div>' +
+          '<div class="pf-eff-row"><span class="pf-k">销售人员（估算）</span><span class="pf-v pf-est">' + gv(s.headcount_estimated) + ' 人 = ' + gv(s.ratio_pct) + '% × ' + gv(pcr.total_headcount) + '</span></div>' +
+          '<div class="pf-eff-note">' + gv(s.estimated_note) + '；确证 ' + gv(s.headcount_confirmed) + ' 人（' + gv(s.headcount_confirmed_note) + '）</div>' +
+        '</div>';
+    }
+    var srcBox = el('pfEffSrc');
+    if(srcBox){
+      srcBox.innerHTML = '<span class="pf-src-title">数据来源：</span>' + (E.source || '');
+    }
+  }
+
+  function renderFilters(){
+    var fb = el('pfFilterBox');
+    var typeChips = [{k:'all',label:'全部类型'}].concat(Object.keys(EV_TYPES).map(function(k){
+      return {k:k, label:EV_TYPES[k].label};
+    })).map(function(c){
+      return '<span class="pf-chip' + (filter.type===c.k?' pf-on':'') + '" data-group="type" data-key="' + c.k + '">' + c.label + '</span>';
+    }).join('');
+    var winChips = [{k:'all',label:'全部'},{k:'1y',label:'近1年'},{k:'2y',label:'近2年'}].map(function(c){
+      return '<span class="pf-chip' + (filter.window===c.k?' pf-on':'') + '" data-group="window" data-key="' + c.k + '">' + c.label + '</span>';
+    }).join('');
+    fb.innerHTML = '<span style="font-size:12px;color:var(--pf-ink3)">类型</span>' + typeChips + '<span style="font-size:12px;color:var(--pf-ink3);margin-left:8px">时间</span>' + winChips;
+  }
+
+  function filteredEvents(){
+    return events.filter(function(e){
+      if(filter.type !== 'all' && e.type !== filter.type) return false;
+      if(filter.window !== 'all'){
+        var y = parseInt(e.date.slice(0,4), 10);
+        var now = 2026;
+        if(filter.window === '1y' && now - y > 1) return false;
+        if(filter.window === '2y' && now - y > 2) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderTimeline(){
+    var list = filteredEvents().sort(function(a,b){ return b.date.localeCompare(a.date); });
+    var tl = el('pfTlBox');
+    var empty = el('pfEmptyBox');
+    el('pfCountHint').textContent = '共 ' + list.length + ' 条';
+    if(list.length === 0){ tl.innerHTML=''; empty.style.display='block'; return; }
+    empty.style.display='none';
+    tl.innerHTML = list.map(function(e){
+      var t = EV_TYPES[e.type] || EV_TYPES.join;
+      var warnTag = e.highlight ? '<span class="pf-tag pf-warn">重点关注</span>' : '';
+      var srcList = (e.sources || []).map(function(s){
+        return e.source_url ? '<a class="pf-src" href="' + safeUrl(e.source_url) + '" target="_blank" rel="noopener">' + esc(s) + ' ↗</a>' : '<span class="pf-src">' + esc(s) + '</span>';
+      }).join('');
+      var actLabel = e.type==='promote'?'晋升':(e.type==='transfer'?'调岗':(e.type==='join'?'入职':'离职'));
+      var roles = (e.roles || []).slice(0,3).map(function(r){
+        var v = r.value ? '<span class="pf-rv">' + esc(r.value) + '</span>' : '';
+        return '<span class="pf-role">' + esc(r.label) + v + '</span>';
+      }).join('');
+      var roleCnt = (e.roles || []).length;
+      var rolesHtml = (roles || roleCnt > 0) ? '<div class="pf-roles">' + roles + (roleCnt > 3 ? '<span class="pf-role pf-more">+' + (roleCnt - 3) + ' 详见展开</span>' : '') + '</div>' : '';
+      return '<div class="pf-ev pf-t-' + esc(e.type) + '" data-id="' + esc(e.id) + '">' +
+        '<div class="pf-row1"><span class="pf-date">' + esc(e.date) + '</span><span class="pf-tag pf-t-' + esc(e.type) + '">' + t.label + '</span>' + warnTag + '</div>' +
+        '<div class="pf-title">' + esc(e.name) + ' ' + actLabel + '</div>' +
+        '<div class="pf-desc">' + esc(e.dept) + '</div>' +
+        rolesHtml +
+        '<div class="pf-foot">' + srcList + '<span class="pf-conf">' + confLabel(e.conf) + '</span><span class="pf-st pf-' + esc(e.status) + '">' + esc(ST_LABEL[e.status]||e.status) + '</span></div>' +
+        '<div class="pf-ev-detail">' +
+          '<div class="pf-row"><span class="pf-k">职位</span>' + esc(e.dept) + '</div>' +
+          (e.roles && e.roles.length ? '<div class="pf-row"><span class="pf-k">关键岗位</span>' + e.roles.map(function(r){ return esc(r.label) + (r.period && r.period !== '—' ? '（' + esc(r.period) + '）' : '') + (r.value ? ' [' + esc(r.value) + ']' : ''); }).join('；') + '</div>' : '') +
+          (e.background ? '<div class="pf-row"><span class="pf-k">过往资历</span>' + esc(e.background) + '</div>' : '') +
+          '<div class="pf-row"><span class="pf-k">原文摘要</span>' + esc(e.note || '—') + '</div>' +
+          '<div class="pf-row" style="margin-top:8px"><span class="pf-k">标注</span>' +
+            '<button class="pf-btn pf-ok" data-act="confirmed" data-id="' + esc(e.id) + '">✓ 已核实</button>' +
+            '<button class="pf-btn" data-act="review" data-id="' + esc(e.id) + '">待核实</button>' +
+            '<button class="pf-btn pf-danger" data-act="rejected" data-id="' + esc(e.id) + '">✗ 错误数据</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function saveStatus(){
+    var m = {};
+    events.forEach(function(e){ if(e.status && e.status !== 'auto') m[e.id] = e.status; });
+    localStorage.setItem(STORE_KEY, JSON.stringify(m));
+  }
+
+  function bindEvents(){
+    el('pfFilterBox').addEventListener('click', function(e){
+      var chip = e.target.closest('.pf-chip');
+      if(!chip) return;
+      var g = chip.dataset.group, k = chip.dataset.key;
+      if(filter[g] === k) return;
+      filter[g] = k;
+      renderFilters(); renderTimeline();
+    });
+    el('pfTlBox').addEventListener('click', function(e){
+      var btn = e.target.closest('.pf-btn');
+      if(btn){
+        var id = Number(btn.dataset.id), act = btn.dataset.act;
+        var ev = events.find(function(x){ return x.id === id; });
+        if(ev){ ev.status = act; saveStatus(); renderTimeline(); }
+        return;
+      }
+      var card = e.target.closest('.pf-ev');
+      if(card){
+        var wasOpen = card.classList.contains('pf-open');
+        var all = document.querySelectorAll('#personnel .pf-ev.pf-open');
+        for(var i=0;i<all.length;i++){ all[i].classList.remove('pf-open'); }
+        if(!wasOpen) card.classList.add('pf-open');
+      }
+    });
+  }
+
+  function load(){
+    if(!P) return;
+    var statusMap = {};
+    try{ statusMap = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); }catch(err){}
+    events = (P.events || []).map(function(e){ return Object.assign({}, e, { status: statusMap[e.id] || 'auto' }); });
+    renderSnapshot();
+    renderTrends();
+    renderFilters();
+    renderTimeline();
+    renderJobs();
+    renderEfficiency();
+    bindEvents();
+  }
+
+  load();
+})();
+</script>
+<script>
+/* ===== 注册证/专利/临床渲染（#certs · IIFE 作用域隔离） ===== */
+(function(){
+  var D = window.CERTS_PATENTS_DATA || null;
+  function el(id){ return document.getElementById(id); }
+
+  function statusBadge(r){
+    var cls = 'pending', txt = '—';
+    var st = r.status || '';
+    if(/待核实|第三方源不一|对应关系待核实/.test(st)){ cls = 'pending'; txt = '待核实'; }
+    else if(/续证已办理|已送达延续|延续注册/.test(st)){ cls = 'pending'; txt = '续证中'; }
+    else if(/在有效|有效（|无失效期/.test(st)){ cls = 'confirm'; txt = '有效'; }
+    else if(/到期|过期/.test(st)){ cls = 'expired'; txt = '已到期'; }
+    else { txt = st.length > 8 ? st.slice(0, 8) + '…' : (st || '—'); }
+    return '<span class="cp-badge ' + cls + '">' + esc(txt) + '</span>';
+  }
+  function clinicalShort(s){
+    if(!s) return '—';
+    var m = s.match(/^(Unknown|Recruiting|Active[^、，,（(]*|Completed|Enrolling[^、，,（(]*|Terminated|Withdrawn|Not yet recruiting|Suspended)/i);
+    if(m) return m[1].trim();
+    return s.length > 18 ? s.slice(0, 18) + '…' : s;
+  }
+  function clinicalBadge(c){
+    var cls = 'pending';
+    var st = c.status || '';
+    if(/Completed|已完结|已完成/i.test(st)) cls = 'confirm';
+    else if(/Unknown|Not yet|尚未|未知/i.test(st)) cls = 'expired';
+    else if(/Recruit|招募|进行中|Active|Enrolling/i.test(st)) cls = 'pending';
+    return '<span class="cp-badge ' + cls + '">' + esc(clinicalShort(st)) + '</span>';
+  }
+
+  function renderRegs(){
+    var regs = D.registrations || [];
+    var hint = el('cpRegHint');
+    if(hint) hint.textContent = '共 ' + regs.length + ' 张（中国 ' + D.summary.reg_nmpa + ' + 美国 ' + D.summary.reg_fda + '）';
+    var tbody = el('cpRegTable').querySelector('tbody');
+    tbody.innerHTML = regs.map(function(r, i){
+      var prod = esc(r.product || '—').replace(/^射频治疗仪\s*/,'').replace(/^InMode\s+/,'');
+      var src1 = r.source ? '<a href="' + safeUrl(r.source) + '" target="_blank" rel="noopener">NMPA/FDA 源 ↗</a>' : '';
+      var src2 = r.source2 && r.source2 !== r.source ? ' <a href="' + safeUrl(r.source2) + '" target="_blank" rel="noopener">补充源 ↗</a>' : '';
+      return '<tr class="cp-summary-row" data-detail="reg' + i + '">' +
+        '<td class="cp-prod"><span class="cp-toggle"></span>' + prod + (r.model ? '<span class="cp-model">' + esc(r.model) + '</span>' : '') + '</td>' +
+        '<td class="cp-region">' + esc(r.region) + ' <span class="cp-auth">' + esc(r.authority) + '</span></td>' +
+        '<td class="cp-regno">' + esc(r.reg_no) + '</td>' +
+        '<td>' + statusBadge(r) + '</td>' +
+      '</tr>' +
+      '<tr class="cp-detail-row" id="reg' + i + '"><td colspan="4">' +
+        '<div class="cp-detail-grid">' +
+          '<div><b>批准日</b>' + esc(r.approved || '—') + '</div>' +
+          '<div><b>有效期至</b>' + esc(r.valid_to || '—') + '</div>' +
+          '<div><b>类别</b>' + esc(r.class || '—') + '</div>' +
+          '<div><b>核验</b>' + (r.verified ? '确证' : '待核实') + '</div>' +
+          '<div><b>持证主体</b>' + esc(r.holder || '—') + '</div>' +
+          (r.agent ? '<div><b>境内代理人</b>' + esc(r.agent) + '</div>' : '') +
+          (r.indication ? '<div class="full"><b>适应症</b>' + esc(r.indication) + '</div>' : '') +
+          (r.status ? '<div class="full"><b>状态原文</b>' + esc(r.status) + '</div>' : '') +
+        '</div>' +
+        ((src1 || src2) ? '<div class="cp-src">' + src1 + src2 + '</div>' : '') +
+      '</td></tr>';
+    }).join('');
+    var note = el('cpRegNote');
+    if(note) note.innerHTML = '<b>说明：</b>点行展开查看完整字段与源链接；中国 NMPA 三类证中 FORMA / BodyTite 原证 2025-04 / 2025-06 到期，NMPA 2025-03 已送达续证批准文件，最新状态以官方公示为准。';
+  }
+
+  function renderPatents(){
+    var ps = D.patents || [];
+    var hint = el('cpPatentHint');
+    if(hint) hint.textContent = '共 ' + ps.length + ' 起';
+    el('cpPatentBox').innerHTML = ps.map(function(p){
+      var src = (p.source ? '<a href="' + safeUrl(p.source) + '" target="_blank" rel="noopener">SEC 6-K ↗</a>' : '') +
+                (p.source2 ? ' <a href="' + safeUrl(p.source2) + '" target="_blank" rel="noopener">诉状 ↗</a>' : '') +
+                (p.patent_link ? ' <a href="' + safeUrl(p.patent_link) + '" target="_blank" rel="noopener">专利全文 ↗</a>' : '');
+      var confirmed = (p.patents_confirmed || []).map(esc).join('、');
+      return '<div class="cp-warn-line">' +
+        '<b>' + esc(p.case) + '</b> · ' + esc(p.court) + ' · 案号 ' + esc(p.case_no) + '（' + esc(p.filed) + ' 起诉）<br>' +
+        '涉诉专利：<b>' + esc(p.patents_count) + ' 件美国专利</b>（已确认其一为 ' + confirmed + '；' + esc(p.patents_other) + '）<br>' +
+        (p.tech_intro ? '<span style="color:var(--cp-ink2)">技术简介：' + esc(p.tech_intro) + '</span><br>' : '') +
+        '被诉产品：' + esc(p.accused_products) + '<br>' +
+        '诉求：' + esc(p.relief) + '；并行 ITC：' + esc(p.parallel_itc) + '<br>' +
+        '状态：' + esc(p.status) + '<br>' +
+        '<span style="font-size:12px;color:#889">' + esc(p.note) + '</span>' +
+        '<div class="cp-src-links">' + src + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderClinical(){
+    var cs = D.clinical || [];
+    var hint = el('cpClinicalHint');
+    if(hint) hint.textContent = '共 ' + cs.length + ' 项（ClinicalTrials.gov）';
+    var tbody = el('cpClinicalTable').querySelector('tbody');
+    tbody.innerHTML = cs.map(function(c, i){
+      var title = c.title_zh || c.title || '—';
+      var short = title.length > 48 ? title.slice(0, 48) + '…' : title;
+      var src = c.source ? '<a href="' + safeUrl(c.source) + '" target="_blank" rel="noopener">ClinicalTrials.gov ↗</a>' : '';
+      return '<tr class="cp-summary-row" data-detail="cli' + i + '">' +
+        '<td class="cp-nct">' + esc(c.nct) + '</td>' +
+        '<td><span class="cp-toggle"></span>' + esc(short) + '</td>' +
+        '<td>' + esc(c.sponsor || '—') + '</td>' +
+        '<td>' + clinicalBadge(c) + '</td>' +
+      '</tr>' +
+      '<tr class="cp-detail-row" id="cli' + i + '"><td colspan="4">' +
+        '<div class="cp-detail-grid">' +
+          '<div class="full"><b>中文标题</b>' + esc(c.title_zh || '—') + '</div>' +
+          '<div class="full"><b>英文标题</b>' + esc(c.title || '—') + '</div>' +
+          '<div><b>期别</b>' + esc(c.phase || '—') + '</div>' +
+          '<div><b>入组</b>' + esc((c.enrollment || '—') + ' 例') + '</div>' +
+          '<div class="full"><b>设计</b>' + esc(c.design || '—') + '</div>' +
+          '<div class="full"><b>器械</b>' + esc(c.device || '—') + '</div>' +
+          '<div><b>启动</b>' + esc(c.start || '—') + '</div>' +
+          '<div><b>主要完成（预计）</b>' + esc(c.primary_completion_est || '—') + '</div>' +
+          '<div><b>完成（预计）</b>' + esc(c.completion_est || '—') + '</div>' +
+          '<div><b>核验</b>' + (c.verified ? '确证' : '待核实') + '</div>' +
+          '<div><b>地点</b>' + esc(c.locations || '—') + '</div>' +
+          '<div class="full"><b>状态原文</b>' + esc(c.status || '—') + '</div>' +
+        '</div>' +
+        (src ? '<div class="cp-src">' + src + '</div>' : '') +
+      '</td></tr>';
+    }).join('');
+    var note = el('cpClinicalNote');
+    if(note) note.innerHTML = '<b>结语：</b>点行展开查看完整研究设计、入组规模、器械规格与时间表；记录自 2024-01 后无更新者显示为 "Unknown status"，以 ClinicalTrials.gov 最新公示为准。';
+  }
+
+  function bindToggles(){
+    ['cpRegTable','cpClinicalTable'].forEach(function(tid){
+      var t = el(tid);
+      if(!t) return;
+      t.addEventListener('click', function(e){
+        var row = e.target.closest('tr.cp-summary-row');
+        if(!row) return;
+        var id = row.dataset.detail;
+        var detail = el(id);
+        if(detail) detail.classList.toggle('open');
+        row.classList.toggle('open');
+      });
+    });
+  }
+  function load(){
+    if(!D) return;
+    renderRegs();
+    renderPatents();
+    renderClinical();
+    bindToggles();
+  }
+  load();
+})();
+</script>
+<script>
+/* ===== 全球布局渲染（#global · IIFE 作用域隔离） ===== */
+(function(){
+  var G = window.COUNTRIES_DATA || null;
+  var chartRef = null;      // 当前图表实例（3D globe 或 2D 地图）
+  var mode = 'none';        // 'globe' | 'map2d' | 'none'
+  var selectedIdx = -1;     // 当前选中的市场下标（-1 = 全部）
+  var idleTimer = null;     // 无操作回弹定时器
+  var fadeRAF = null;       // 边界线透明度补间动画句柄
+  var borderOpacity = 0;    // 当前边界线透明度（跟踪值，供补间读取起点）
+  var LINE_MAX_OPACITY = 0.95;  // 边界线目标不透明度
+  var HOME = { targetCoord:[10, 25], distance:200, focusDistance:140 }; // 标准球形视角 + 聚焦放大距离（targetCoord 为 [lng, lat]）
+  /* TEXTURE_B64 已移除：1.39MB 地球贴图改为同目录外链（2026-09-28 运维修复），见 TEXTURE_URL */
+  var TEXTURE_URL = 'assets/inmode/earth-blue-marble.jpg';
+  function el(id){ return document.getElementById(id); }
+
+  function renderChips(){
+    var markets = G.markets || [];
+    var hint = el('glCountHint');
+    if(hint) hint.textContent = markets.length + ' 个国家/地区';
+    el('glChips').innerHTML = '<span class="gl-chip gl-on" data-idx="-1">全部</span>' + markets.map(function(m, i){
+      return '<span class="gl-chip" data-idx="' + i + '">' + esc(m.country) + '</span>';
+    }).join('');
+  }
+
+  function renderDetail(idx, animate){
+    var box = el('glDetail');
+    if(!box) return;
+    var markets = G.markets || [];
+    var html;
+    if(idx === -1){
+      html = '<h4>全球布局总览</h4>';
+      html += '<div class="gl-entity">' + markets.length + ' 个国家/地区设子公司（20-F Exhibit 8.1 确证）</div>';
+      html += '<ul>' + markets.map(function(m){
+        return '<li><b>' + esc(m.country) + '</b> · ' + esc(m.entity) + (m.note ? '（' + esc(m.note) + '）' : '') + '</li>';
+      }).join('') + '</ul>';
+    } else {
+      var m = markets[idx];
+      if(!m){ box.innerHTML = ''; return; }
+      var evs = (G.events_by_country || {})[m.country] || [];
+      html = '<h4>' + esc(m.country) + '</h4>';
+      html += '<div class="gl-entity">' + esc(m.entity) + '</div>';
+      if(m.note) html += '<div style="color:var(--gl-ink2)">' + esc(m.note) + '</div>';
+      html += '<h4 style="margin-top:12px">企业活动 / 新闻</h4>';
+      if(evs.length === 0){
+        html += '<div class="gl-empty">暂无已确证的企业活动记录（该地区业务动态待持续监控）</div>';
+      } else {
+        html += '<ul>' + evs.map(function(e){
+          var src = e.url ? '<a href="' + safeUrl(e.url) + '" target="_blank" rel="noopener" style="color:var(--brand);font-size:12px;font-weight:600">[' + esc(e.source) + ' ↗]</a>' : '<span style="color:#889;font-size:12px">[' + esc(e.source) + ']</span>';
+          return '<li><span class="gl-date">' + esc(e.date) + '</span> ' + esc(e.text) + ' ' + src + '</li>';
+        }).join('') + '</ul>';
+      }
+    }
+    box.innerHTML = html;
+    if(animate){
+      box.classList.remove('anim');
+      void box.offsetWidth;      // 强制重排，重新触发淡入动画
+      box.classList.add('anim');
+    }
+  }
+
+  function setChipActive(idx){
+    var chips = el('glChips').querySelectorAll('.gl-chip');
+    for(var i = 0; i < chips.length; i++){
+      if(parseInt(chips[i].dataset.idx, 10) === idx) chips[i].classList.add('gl-on');
+      else chips[i].classList.remove('gl-on');
+    }
+  }
+
+  // 统一选中入口（chip 点击 / 地图点击共用）
+  function selectMarket(idx, opts){
+    opts = opts || {};
+    if(idx >= 0){
+      // 选中某地区：光点高亮 + 边界线淡入 + 聚焦放大 + 详情淡入
+      selectedIdx = idx;
+      setChipActive(idx);
+      renderDetail(idx, true);
+      if(mode === 'globe'){
+        applyScatter();                       // 光点高亮（选中放大 + 琥珀色）
+        showBorderWithFade();                 // 边界线淡入
+        if(!opts.noRotate){ rotateGlobeTo(idx); }  // 球体聚焦放大该地区
+        scheduleHome();                       // 无操作一段时间后自动回弹
+      } else if(mode === 'map2d'){
+        applyMapSelection();
+      }
+    } else {
+      goHome();                               // 回到「全部」/ 默认视图
+    }
+  }
+
+  function bindChips(){
+    el('glChips').addEventListener('click', function(e){
+      var chip = e.target.closest('.gl-chip');
+      if(!chip) return;
+      var idx = parseInt(chip.dataset.idx, 10);
+      selectMarket(isNaN(idx) ? -1 : idx);
+    });
+  }
+
+  // feature name → 市场条目数组（"China" 同时对应 "中国"+"中国香港"）
+  function buildFeatureIndex(){
+    var idx = {};
+    (G.markets || []).forEach(function(m){
+      (m.map_names || []).forEach(function(n){
+        (idx[n] = idx[n] || []).push(m);
+      });
+    });
+    return idx;
+  }
+
+  // 构造 scatter3D 光点数据（3D 地球：已进入市场用光点标记，中文名 + 选中高亮）
+  function buildScatterData(){
+    return (G.markets || []).map(function(m, i){
+      var sel = (i === selectedIdx);
+      return {
+        name: m.country,
+        value: [m.lng, m.lat, 2],
+        marketIdx: i,
+        symbolSize: sel ? 18 : 11,
+        itemStyle: {
+          color: sel ? '#ffb020' : '#38bdf8',
+          borderColor: sel ? '#ffffff' : 'rgba(255,255,255,.65)',
+          borderWidth: sel ? 3 : 1.5
+        },
+        label: sel ? { fontSize: 15, fontWeight: 700, color: '#ffdf6b' } : {}
+      };
+    });
+  }
+
+  // 市场条目 → 边界特征名（"中国香港" 回退到 "China"，与中国大陆合并高亮）
+  function getBorderName(m){
+    var B = window.COUNTRIES_BORDERS || null;
+    if(!B || !m) return null;
+    if(m.name_en && B[m.name_en]) return m.name_en;
+    var names = m.map_names || [];
+    for(var i = 0; i < names.length; i++){
+      if(B[names[i]]) return names[i];
+    }
+    return null;
+  }
+
+  // 构造选中国家沿地理边界的边缘轮廓（lines3D polyline，坐标贴球面、随旋转缩放自动贴合）
+  function buildBorderLines(){
+    var out = [];
+    if(selectedIdx < 0) return out;
+    var m = (G.markets || [])[selectedIdx];
+    var B = window.COUNTRIES_BORDERS || null;
+    if(!B) return out;
+    var name = getBorderName(m);
+    if(!name || !B[name]) return out;
+    var rings = B[name] || [];
+    for(var i = 0; i < rings.length; i++){
+      var ring = rings[i];
+      if(!ring || ring.length < 2) continue;
+      var coords = [];
+      for(var j = 0; j < ring.length; j++){
+        coords.push([ring[j][0], ring[j][1], 3]); // alt=3：略高于光点(alt=2)，贴地悬浮不遮挡
+      }
+      out.push({ coords: coords });
+    }
+    return out;
+  }
+
+  /* ===== 3D 地球（主路径，echarts-gl） ===== */
+  function initGlobe(){
+    var mapBox = el('glMap');
+    if(!mapBox) return;
+    var chart;
+    try{
+      chart = echarts.init(mapBox, null, { renderer:'canvas', devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2) });
+      chartRef = chart;
+      mode = 'globe';
+    }catch(err){
+      // WebGL 初始化失败 → 降级 2D 世界地图
+      chartRef = null; mode = 'none';
+      initMap2D();
+      return;
+    }
+
+    chart.setOption({
+      backgroundColor: 'transparent',
+      globe: {
+        baseTexture: TEXTURE_URL,
+        baseColor: '#1e4d8c',
+        shading: 'lambert',
+        light: {
+          // 增强光照使地球纹理清晰可见（与 alma_monitor 一致：main 2.0 + ambient 1.6 下纹理完全显现）
+          main: { intensity: 2.0, shadow: false, alpha: 40, beta: 30 },
+          ambient: { intensity: 1.6 }
+        },
+        globeRadius: 96,
+        // 高度上限（数据标记可悬浮的最大半径）。设紧贴球面，使光点/边界线贴地而非漂在远处。
+        globeOuterRadius: 99,
+        atmosphere: { show: true, color: '#7cc0ff', glowPower: 7 },
+        viewControl: {
+          autoRotate: true,
+          autoRotateSpeed: 2.5,
+          autoRotateAfterStill: 3,
+          minDistance: 130,
+          maxDistance: 400,
+          minAlpha: -80, maxAlpha: 80,
+          rotateSensitivity: 1,
+          zoomSensitivity: 1,
+          damping: 0.9,
+          distance: HOME.distance,
+          targetCoord: HOME.targetCoord
+        }
+      },
+      postEffect: {
+        enable: true,
+        bloom: { enable: true, intensity: 0.06 },
+        // 修正：原 brightness 0.18 / exposure 0.10 过暗，压平了地球纹理细节；调至 1.0/0.6 让纹理清晰显现
+        colorCorrection: { enable: true, brightness: 1.0, saturation: 1.15, contrast: 1.05, exposure: 0.6 }
+      },
+      series: [{
+        type: 'scatter3D',
+        coordinateSystem: 'globe',
+        blendMode: 'lighter',
+        symbol: 'circle',
+        symbolSize: 11,
+        itemStyle: { opacity: 0.95 },
+        emphasis: { itemStyle: { color:'#ffb020', borderColor:'#ffffff', borderWidth:3 } },
+        label: {
+          show: true,
+          formatter: '{b}',
+          color: '#ffffff',
+          fontSize: 12,
+          fontWeight: 600,
+          textBorderColor: 'rgba(8,24,48,0.9)',
+          textBorderWidth: 3,
+          distance: 7,
+          depthTest: true
+        },
+        data: buildScatterData()
+      },
+      {
+        // 选中区域沿地理边界的醒目边缘轮廓（随球体旋转/缩放自动贴合）
+        type: 'lines3D',
+        coordinateSystem: 'globe',
+        polyline: true,
+        silent: true,
+        lineStyle: { color: '#ffb020', width: 2.5, opacity: 0.95 },
+        data: buildBorderLines()
+      }]
+    });
+
+    chart.on('click', function(p){
+      if(p.seriesType === 'scatter3D' && p.data && p.data.marketIdx !== undefined){
+        selectMarket(p.data.marketIdx);   // 点击光点也聚焦放大该地区
+      }
+    });
+
+    bindGlobeInteraction(mapBox);
+    window.addEventListener('resize', function(){ if(chartRef) chartRef.resize(); });
+  }
+
+  // 仅更新 scatter3D 光点（选中高亮 / 取消高亮）
+  function applyScatter(){
+    if(!chartRef || mode !== 'globe') return;
+    chartRef.setOption({ series: [{ data: buildScatterData() }] });
+  }
+
+  // 设置边界线数据（lines3D series index = 1）
+  function setBorderLines(lines){
+    if(!chartRef || mode !== 'globe') return;
+    chartRef.setOption({ series: [{}, { data: lines }] });
+  }
+
+  // 设置边界线不透明度（0~1）
+  function setBorderOpacity(v){
+    if(!chartRef || mode !== 'globe') return;
+    chartRef.setOption({ series: [{}, { lineStyle: { opacity: v } }] });
+  }
+
+  // 边界线透明度补间（rAF 逐帧，easeInOutQuad，平滑淡入/淡出）
+  function fadeBorder(to, ms, onDone){
+    if(fadeRAF){ cancelAnimationFrame(fadeRAF); fadeRAF = null; }
+    if(!chartRef || mode !== 'globe'){
+      borderOpacity = to;
+      if(onDone) onDone();
+      return;
+    }
+    var from = borderOpacity;
+    var start = Date.now();
+    function step(){
+      var t = Math.min(1, (Date.now() - start) / ms);
+      var eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      var v = from + (to - from) * eased;
+      borderOpacity = v;
+      setBorderOpacity(v);
+      if(t < 1){
+        fadeRAF = requestAnimationFrame(step);
+      } else {
+        fadeRAF = null;
+        borderOpacity = to;
+        if(onDone) onDone();
+      }
+    }
+    step();
+  }
+
+  // 选中时：铺边界线数据 → 从 0 淡入到目标不透明度
+  function showBorderWithFade(){
+    if(!chartRef || mode !== 'globe') return;
+    setBorderLines(buildBorderLines());
+    borderOpacity = 0;
+    setBorderOpacity(0);
+    fadeBorder(LINE_MAX_OPACITY, 280);
+  }
+
+  // 恢复时：淡出到 0 → 清空边界线数据
+  function hideBorderWithFade(){
+    if(!chartRef || mode !== 'globe') return;
+    fadeBorder(0, 260, function(){
+      borderOpacity = 0;
+      setBorderLines([]);
+    });
+  }
+
+  function rotateGlobeTo(idx){
+    if(!chartRef || mode !== 'globe') return;
+    var m = (G.markets || [])[idx];
+    if(!m) return;
+    // 聚焦：targetCoord 居中 + distance 拉近（放大），autoRotate 暂停；damping 保证平滑过渡
+    chartRef.setOption({ globe: { viewControl: { targetCoord:[m.lng, m.lat], distance:HOME.focusDistance, autoRotate:false } } });
+    scheduleHome();
+  }
+
+  function goHome(){
+    if(idleTimer){ clearTimeout(idleTimer); idleTimer = null; }
+    if(mode === 'globe' && chartRef){
+      // 取消选中态：光点复原 + 边界线淡出 + 球弹回标准视角并恢复自转
+      selectedIdx = -1;
+      setChipActive(-1);
+      applyScatter();
+      hideBorderWithFade();
+      chartRef.setOption({ globe: { viewControl: { targetCoord:HOME.targetCoord, distance:HOME.distance, autoRotate:true } } });
+    } else if(mode === 'map2d'){
+      selectedIdx = -1;
+      setChipActive(-1);
+      applyMapSelection();
+    }
+    renderDetail(-1, true);   // 详情恢复默认内容（全球总览，淡入）
+  }
+
+  function scheduleHome(){
+    if(idleTimer){ clearTimeout(idleTimer); }
+    idleTimer = setTimeout(goHome, 4000);
+  }
+
+  function bindGlobeInteraction(mapBox){
+    var wrap = mapBox.closest('.gl-layout') || mapBox;
+    function cancel(){ if(idleTimer){ clearTimeout(idleTimer); idleTimer = null; } }
+    // 拖拽 / 缩放等直接作用于地球画布的交互：取消挂起定时器（开始新一次交互）
+    mapBox.addEventListener('mousedown', cancel);
+    mapBox.addEventListener('touchstart', cancel);
+    mapBox.addEventListener('wheel', scheduleHome);
+    mapBox.addEventListener('mouseup', scheduleHome);
+    mapBox.addEventListener('touchend', scheduleHome);
+    // 在「地图 + 详情」整块面板内移动不视为离开；仅当鼠标真正离开整块面板时才启动 4s 回弹
+    wrap.addEventListener('mouseenter', cancel);
+    wrap.addEventListener('mousemove', cancel);
+    wrap.addEventListener('mouseleave', scheduleHome);
+  }
+
+  /* ===== 2D 世界地图（降级路径，echarts-gl 不可用时） ===== */
+  function applyMapSelection(){
+    if(!chartRef || mode !== 'map2d') return;
+    downplayAllMapRegions();
+    if(selectedIdx >= 0){
+      var m = (G.markets || [])[selectedIdx];
+      if(m) highlightMapRegion(m);
+    }
+  }
+
+  function highlightMapRegion(market){
+    if(!chartRef) return;
+    var names = market.map_names || [];
+    for(var i = 0; i < names.length; i++){
+      chartRef.dispatchAction({ type:'highlight', geoIndex:0, name:names[i], silent:true });
+    }
+  }
+
+  function downplayAllMapRegions(){
+    if(!chartRef) return;
+    (G.markets || []).forEach(function(m){
+      (m.map_names || []).forEach(function(n){
+        chartRef.dispatchAction({ type:'downplay', geoIndex:0, name:n, silent:true });
+      });
+    });
+  }
+
+  function initMap2D(){
+    var mapBox = el('glMap');
+    if(!mapBox) return;
+    mode = 'map2d';
+    var featureIndex = buildFeatureIndex();
+    var url = 'https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/json/world.json';
+    fetch(url).then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(function(geo){
+      var featureNames = {};
+      (geo.features || []).forEach(function(f){ if(f.properties) featureNames[f.properties.name] = true; });
+      echarts.registerMap('inmode_world', geo);
+      var chart = echarts.init(mapBox, null, {renderer:'svg', devicePixelRatio: 2});
+      chartRef = chart;
+
+      var labelMap = {};
+      var regions = [];
+      Object.keys(featureIndex).forEach(function(n){
+        if(!featureNames[n]) return;
+        var ms = featureIndex[n];
+        labelMap[n] = ms[0].country;
+        regions.push({
+          name: n,
+          itemStyle: { areaColor:'#2f6fb8', borderColor:'#0c447c', borderWidth:1 },
+          label: { show:true, color:'#fff', fontSize:9, fontWeight:600, formatter:function(p){ return labelMap[p.name] || ''; } }
+        });
+      });
+
+      chart.setOption({
+        tooltip: {
+          trigger:'item',
+          formatter: function(p){
+            var arr = featureIndex[p.name];
+            if(!arr || !arr.length) return p.name;
+            return arr.map(function(x){ return '<b>' + x.country + '</b> · ' + x.entity; }).join('<br>');
+          }
+        },
+        geo: {
+          map:'inmode_world', roam:true, zoom:1.18,
+          top:4, bottom:4, left:4, right:4,
+          animationDurationUpdate:500,
+          animationEasingUpdate:'cubicInOut',
+          label:{ show:false },
+          itemStyle:{ areaColor:'#eef1f6', borderColor:'#d5dce6', borderWidth:0.5 },
+          emphasis:{ label:{ show:true, color:'#fff', fontSize:10, fontWeight:700 }, itemStyle:{ areaColor:'#1e3a8a', borderColor:'#0c447c', borderWidth:2, shadowBlur:12, shadowColor:'rgba(12,68,124,.5)' } },
+          regions: regions
+        }
+      });
+
+      chart.on('click', function(p){
+        if(p.componentType !== 'geo') return;
+        var arr = featureIndex[p.name];
+        if(!arr || !arr.length) return;
+        var target = (G.markets || []).indexOf(arr[0]);
+        if(target < 0) return;
+        selectMarket(target, { noRotate:true });
+      });
+
+      window.addEventListener('resize', function(){ chart.resize(); });
+    }).catch(function(){
+      mapBox.innerHTML = '<div class="gl-map-fallback">世界地图数据加载失败（需联网）。您仍可通过右侧国家列表查看全球布局。请检查网络后刷新。</div>';
+    });
+  }
+
+  function load(){
+    if(!G) return;
+    renderChips();
+    renderDetail(-1);
+    bindChips();
+    var note = el('glNote');
+    if(note) note.innerHTML = '<b>说明：</b>3D 地球以「全资子公司直接布局」点亮（20-F Exhibit 8.1 确证）；可拖拽旋转、滚轮缩放，停止操作后自动回正并缓慢自转；点击光点或右侧国家名查看该地区企业活动与新闻。中国香港为中国的一部分（InMode Asia Limited 标注为「中国香港」）。' + (G.distributor_note ? '<br>' + G.distributor_note : '');
+    if(typeof echarts === 'undefined'){
+      el('glMap').innerHTML = '<div class="gl-map-fallback">图表库未加载（需联网加载 ECharts）。请检查网络后刷新，或通过右侧国家列表查看全球布局。</div>';
+      return;
+    }
+    loadEChartsGL(function(ok){
+      if(ok){ initGlobe(); } else { initMap2D(); }
+    });
+  }
+
+  // 按需加载 echarts-gl（3D 地球专用，约 2MB；滚动到全球布局模块时才加载，降低首屏阻塞）
+  function loadEChartsGL(cb){
+    if(window.__ECHARTS_GL_OK){ cb(true); return; }
+    var s = document.createElement('script');
+    var CDNS = [
+      'https://cdn.jsdelivr.net/npm/echarts-gl@2.0.9/dist/echarts-gl.min.js',
+      'https://unpkg.com/echarts-gl@2.0.9/dist/echarts-gl.min.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/echarts-gl/2.0.9/echarts-gl.min.js'
+    ];
+    var idx = 0;
+    function tryNext(){
+      if(idx >= CDNS.length){ window.__ECHARTS_GL_OK = false; cb(false); return; }
+      s.src = CDNS[idx++];
+    }
+    s.onload = function(){ window.__ECHARTS_GL_OK = true; cb(true); };
+    s.onerror = function(){ tryNext(); };   // 逐个回退备用 CDN，全部失败才降级 2D
+    tryNext();
+    (document.head || document.body).appendChild(s);
+  }
+
+  load();
+})();
+</script>
+
+<script>
+/* 产品卡片整卡可点：跳转官网详情（点开查看） */
+document.querySelectorAll('#products .snap-card, .prod').forEach(function(card){
+  var a = card.querySelector('a[href]');
+  if(!a) return;
+  card.addEventListener('click', function(e){
+    if(e.target.closest('a') || e.target.closest('.prod-img')) return;
+    window.open(a.href, '_blank', 'noopener');
+  });
+});
+</script>
+</body>
+</html>

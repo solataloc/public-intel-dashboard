@@ -1,0 +1,16 @@
+{
+  "name": "public-intel-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Single-page competitive intelligence dashboards built from public filings",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/data-contract.test.mjs",
+    "check:assets": "python scripts/check_assets.py",
+    "check:secrets": "python scripts/verify_no_secrets.py"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

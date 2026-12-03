@@ -1,0 +1,31 @@
+# credentials -- never commit
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+service-account.json
+secrets*.json
+
+# local databases (this repo ships data as .js, not as a DB)
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# runtime
+__pycache__/
+*.py[cod]
+node_modules/
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+.idea/
+*.swp

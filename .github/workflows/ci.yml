@@ -1,0 +1,27 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # The pages are static: a broken reference does not throw, it renders a
+      # blank chart. These two checks are the only thing standing between a
+      # refreshed data file and a silently empty panel.
+      - name: Data contract
+        run: node --test tests/data-contract.test.mjs
+
+      - name: Local references resolve
+        run: python3 scripts/check_assets.py .
+
+      - name: No credentials in the tree
+        run: python3 scripts/verify_no_secrets.py .

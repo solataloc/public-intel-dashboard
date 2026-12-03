@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="公开信息情报站：基于上市公司披露与监管数据库的医美设备行业看板，确证与推断视觉分离、逐条可溯源。">
+<title>公开信息情报站 · Public Filings Intelligence</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
+<style>
+  :root{
+    --bg:#f0f3f8; --card:#fff; --line:#e4e8f0;
+    --ink:#0f172a; --ink2:#334155; --ink3:#64748b;
+    --brand:#1d4ed8; --brand-bg:#eff6ff;
+    --ok:#059669; --ok-bg:#ecfdf5;
+    --warn:#d97706; --warn-bg:#fffbeb;
+    --r:12px; --r-lg:16px; --r-xl:20px;
+    --shadow:0 1px 3px rgba(15,23,42,.06),0 4px 18px rgba(15,23,42,.05);
+    --shadow-md:0 4px 8px rgba(15,23,42,.06),0 12px 32px rgba(15,23,42,.08);
+    --t:.2s cubic-bezier(.4,0,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);
+    background-image:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(29,78,216,.05),transparent);
+    color:var(--ink);line-height:1.65;font-size:15px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .nav{position:sticky;top:0;z-index:10;background:linear-gradient(135deg,rgba(15,23,42,.97),rgba(30,58,138,.98));border-bottom:1px solid rgba(255,255,255,.10)}
+  .nav-in{max-width:1120px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:9px;color:#fff;font-size:14px;font-weight:700;letter-spacing:.3px}
+  .brand .logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;box-shadow:0 2px 8px rgba(59,130,246,.35)}
+  .brand small{font-weight:500;color:#93b4e8;font-size:11px;letter-spacing:.4px}
+  .nav-meta{color:rgba(255,255,255,.55);font-size:11.5px;letter-spacing:.4px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px 72px}
+
+  .hero{padding:56px 0 34px}
+  .kicker{font-size:11.5px;font-weight:700;letter-spacing:1.6px;color:var(--brand);text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:34px;line-height:1.28;letter-spacing:-.6px;font-weight:800;margin-bottom:14px}
+  h1 em{font-style:normal;color:var(--brand)}
+  .lede{font-size:15px;color:var(--ink2);max-width:720px}
+  .lede b{color:var(--ink);font-weight:650}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0 40px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+  .stat .n{font-size:26px;font-weight:800;letter-spacing:-.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .stat .n span{font-size:12px;font-weight:600;color:var(--ink3);margin-left:3px;letter-spacing:0}
+  .stat .l{font-size:11.5px;color:var(--ink3);margin-top:2px;letter-spacing:.2px}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 26px 22px;box-shadow:var(--shadow);transition:transform var(--t),box-shadow var(--t),border-color var(--t);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--accent);opacity:.9}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:#cfd9ea}
+  .card:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+  .c-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .c-name{font-size:20px;font-weight:800;letter-spacing:-.3px}
+  .chip{font-size:11px;font-weight:700;letter-spacing:.3px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink2);background:#f8fafc;white-space:nowrap}
+  .c-sub{font-size:12.5px;color:var(--ink3);margin-bottom:14px}
+  .c-desc{font-size:13.5px;color:var(--ink2);line-height:1.7;min-height:66px}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 18px}
+  .pill{font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;background:var(--brand-bg);color:var(--brand);border:1px solid #dbeafe}
+  .c-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--ink3)}
+  .c-foot .go{font-weight:700;color:var(--brand);display:flex;align-items:center;gap:4px}
+  .card:hover .go{transform:translateX(2px)}
+  .go{transition:transform var(--t)}
+
+  .notes{margin-top:40px;display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+  .note{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow)}
+  .note h3{font-size:12.5px;font-weight:700;letter-spacing:.6px;color:var(--ink);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+  .note h3 .dot{width:7px;height:7px;border-radius:2px;background:var(--brand);flex:none}
+  .note p{font-size:12.5px;color:var(--ink2);line-height:1.75}
+  .note p+p{margin-top:8px}
+  .src{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .src span{font-size:11px;color:var(--ink2);background:#f1f5f9;border:1px solid var(--line);padding:2px 8px;border-radius:5px}
+  .legend{display:flex;gap:16px;margin-top:12px;font-size:11.5px;color:var(--ink2)}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+  .lg-ok{background:var(--ok)}
+  .lg-warn{background:var(--warn)}
+
+  footer{max-width:1120px;margin:0 auto;padding:26px 24px 46px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3);line-height:1.8}
+  footer b{color:var(--ink2)}
+
+  @media (max-width:860px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid,.notes{grid-template-columns:1fr}
+    h1{font-size:26px}
+    .hero{padding:36px 0 24px}
+    .nav-meta{display:none}
+    .c-desc{min-height:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-in">
+    <div class="brand"><span class="logo">PI</span>公开信息情报站<small>PUBLIC FILINGS</small></div>
+    <div class="nav-meta">数据截至 2026-12 · 仅用公开披露</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Public-Source Competitive Intelligence</div>
+    <h1>把上市公司披露，<br>变成<em>看得懂、对得上</em>的行业看板。</h1>
+    <p class="lede">
+      两份单页看板，覆盖医美能量设备赛道的两家上市公司。全部数字来自 <b>SEC EDGAR</b>、<b>港交所 HKEXnews</b>、
+      <b>NMPA / FDA 510(k)</b>、<b>ClinicalTrials.gov</b> 与公司官网——每一条都能点回原始文件。
+      <b>确证数据</b>与<b>推断数据</b>在视觉上严格分离，不把推算值写成披露值。
+    </p>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="n">27<span>条</span></div><div class="l">国别 / 地区市场口径</div></div>
+    <div class="stat"><div class="n">13<span>张</span></div><div class="l">NMPA 三类 · FDA 510(k) 注册证</div></div>
+    <div class="stat"><div class="n">9<span>起</span></div><div class="l">高管任命 / 离任事件</div></div>
+    <div class="stat"><div class="n">12<span>年</span></div><div class="l">年报人员与研发口径</div></div>
+  </div>
+
+  <div class="grid">
+
+    <a class="card" href="inmode_monitor.html" style="--accent:linear-gradient(90deg,#1d4ed8,#3b82f6)">
+      <div class="c-top">
+        <div class="c-name">InMode</div>
+        <div class="chip">NASDAQ: INMD</div>
+      </div>
+      <div class="c-sub">以色列 · 射频与微针射频平台 · 8 张注册证 · 13 个市场</div>
+      <div class="c-desc">
+        业务／财务／法务三线并列：产品矩阵按技术能量归类，装机趋势用公开代理指标推算并标注公式，
+        专利诉讼与私有化博弈单列时间轴。分产品精确装机量公司从未披露，看板直接标「数据不足」。
+      </div>
+      <div class="pills">
+        <span class="pill">产品矩阵</span><span class="pill">装机趋势</span><span class="pill">注册证 · 专利</span>
+        <span class="pill">法务时间轴</span><span class="pill">人员变动</span>
+      </div>
+      <div class="c-foot">
+        <span>4 起高管事件 · 7 个年度口径 · 6 组招聘快照</span>
+        <span class="go">打开看板 →</span>
+      </div>
+    </a>
+
+    <a class="card" href="alma_monitor.html" style="--accent:linear-gradient(90deg,#0d9488,#2dd4bf)">
+      <div class="c-top">
+        <div class="c-name">Alma Lasers</div>
+        <div class="chip">1696.HK · Sisram</div>
+      </div>
+      <div class="c-sub">以色列 · 激光与射频平台 · 5 张注册证 · 14 个市场</div>
+      <div class="c-desc">
+        以港交所年报为主源：累计售出平台数按年拆解，注射填充业务单列转型进度，
+        认证与专利按「注册证 &gt; 专利 &gt; 临床」三级优先排序，无法公开溯源的一律标「待核实」。
+      </div>
+      <div class="pills">
+        <span class="pill">累计装机</span><span class="pill">产品线</span><span class="pill">认证 · 专利</span>
+        <span class="pill">国别分布</span><span class="pill">组织变动</span>
+      </div>
+      <div class="c-foot">
+        <span>5 起高管事件 · 5 个年度口径 · 7 组招聘快照</span>
+        <span class="go">打开看板 →</span>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="notes">
+    <div class="note">
+      <h3><span class="dot"></span>确证与推断，视觉上不共用一套样式</h3>
+      <p>绿色标记＝原文披露，点进去就是那份 20-F / 年报 / 6-K；琥珀标记＝本文推算，公式写在数字旁边。</p>
+      <p>两者不做四舍五入对齐，也不合并成同一个「约」字。读的人永远知道自己在看哪一类。</p>
+      <div class="legend"><span><i class="lg-ok"></i>确证 Confirmed</span><span><i class="lg-warn"></i>推断 Inferred</span></div>
+    </div>
+    <div class="note">
+      <h3><span class="dot"></span>数据来源</h3>
+      <p>全部为公开可查的监管与披露文件，不含任何非公开信息。</p>
+      <div class="src">
+        <span>SEC EDGAR</span><span>HKEXnews</span><span>NMPA</span>
+        <span>FDA 510(k)</span><span>ClinicalTrials.gov</span><span>CourtListener</span>
+        <span>公司官网</span><span>PR Newswire</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <b>口径说明：</b>本页统计基于两份看板内置数据文件当前收录的条目（注册证 8 + 5，市场 13 + 14，高管事件 4 + 5，年度口径 7 + 5）。
+  数据随披露更新，条目数会变。<br>
+  <b>免责：</b>本项目为公开信息整理与可视化实践，不构成投资建议，与上述公司无隶属或代理关系。商标与产品图片版权归各权利人所有，此处仅用于识别与评论。
+</footer>
+
+</body>
+</html>
